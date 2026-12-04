@@ -276,16 +276,16 @@
                         </div>
                     </div>
 
-                    <div id="daily-shop-grid" class="grid grid-cols-2 gap-2.5"></div>
+                    <div id="daily-shop-grid" class="grid grid-cols-3 gap-2.5"></div>
 
                     <div class="mt-1">
                         <div class="flex items-center justify-between mb-2 px-1">
                             <div>
                                 <h3 class="font-clash text-lg font-bold text-white leading-tight">Star-Spin Chests</h3>
-                                <p class="text-[10px] text-slate-400">3 spins to upgrade stars (Rare 4★ drops!)</p>
+                                <p class="text-[10px] text-slate-400">Tap to buy and spin! (1★ to 4★ available)</p>
                             </div>
                             <span id="chest-daily-limit-badge" class="text-[11px] font-extrabold bg-amber-950 border border-amber-500/50 text-amber-300 px-2.5 py-1 rounded-full">
-                                4 / 4 Left Today
+                                8 / 8 Left Today
                             </span>
                         </div>
                         <div id="chest-shop-grid" class="grid grid-cols-2 gap-2.5"></div>
@@ -898,23 +898,23 @@
                         <span class="w-6 h-6 inline-block" data-svg="crown"></span>
                     </div>
                     <div>
-                        <h2 class="font-clash text-2xl font-bold text-emerald-400 leading-tight">Update 8.5</h2>
-                        <div class="text-[10px] font-bold uppercase text-emerald-200/70 tracking-wider">Social & Leagues Patch</div>
+                        <h2 class="font-clash text-2xl font-bold text-emerald-400 leading-tight">Update 8.7</h2>
+                        <div class="text-[10px] font-bold uppercase text-emerald-200/70 tracking-wider">Economy & Polish Update</div>
                     </div>
                 </div>
                 
                 <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 flex flex-col gap-3 text-xs text-slate-300">
                     <div class="flex items-start gap-2">
                         <span class="text-emerald-400 font-bold text-sm">•</span>
-                        <span><strong>Matchmaking Update:</strong> Restored reliable Host/Join P2P custom rooms and updated matchmaking systems.</span>
+                        <span><strong>Heavy Rebalance:</strong> All 33 units & spells received sweeping stat changes.</span>
                     </div>
                     <div class="flex items-start gap-2">
                         <span class="text-amber-400 font-bold text-sm">•</span>
-                        <span><strong>31-Card Roster:</strong> Fully expanded collection grid supporting all units and spells.</span>
+                        <span><strong>Shop Expanded:</strong> 6 Daily Deals & all 4 Chest Tiers now available!</span>
                     </div>
                     <div class="flex items-start gap-2">
                         <span class="text-sky-400 font-bold text-sm">•</span>
-                        <span><strong>Trophy Migration:</strong> Fresh trophy reset and sleek UI micro-animations.</span>
+                        <span><strong>Bug Fixes:</strong> Repaired the Card Upgrade crash and restored the Emojicon loadout UI.</span>
                     </div>
                 </div>
 
@@ -927,7 +927,7 @@
 
     <script type="module">
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'crown-clash-mp';
-        const CURRENT_GAME_VERSION = "8.6";
+        const CURRENT_GAME_VERSION = "8.7";
         
         const SVG_NS = 'xmlns="http://www.w3.org/2000/svg"';
         const SVG_ART = {
@@ -971,6 +971,8 @@
             card_zap: `<svg ${SVG_NS} viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="32" r="24" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/><path d="M36 14L20 34h12l-4 16 18-20H34z" fill="#fef08a" stroke="#facc15" stroke-width="2" stroke-linejoin="round"/></svg>`,
             card_poison: `<svg ${SVG_NS} viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="32" r="24" fill="#3f6212" stroke="#166534" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="#84cc16" opacity="0.8"/><circle cx="42" cy="36" r="8" fill="#84cc16" opacity="0.8"/><circle cx="28" cy="42" r="5" fill="#a3e635" opacity="0.9"/><path d="M32 14c-4 0-8 6-8 12 0 4 8 8 8 16 0-8 8-12 8-16 0-6-4-12-8-12z" fill="#bef264"/></svg>`,
             card_earthquake: `<svg ${SVG_NS} viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="32" r="24" fill="#78350f" stroke="#451a03" stroke-width="3"/><path d="M20 16l6 12-4 10 12 6-4 10 12-16-6-8 10-4-16-10z" fill="#f59e0b" stroke="#b45309" stroke-width="2"/></svg>`,
+            card_prince: `<svg ${SVG_NS} viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="32" r="24" fill="#facc15" stroke="#ca8a04" stroke-width="3"/><rect x="18" y="24" width="28" height="24" rx="4" fill="#2563eb"/><line x1="40" y1="36" x2="60" y2="36" stroke="#f1f5f9" stroke-width="4"/></svg>`,
+            card_dartgoblin: `<svg ${SVG_NS} viewBox="0 0 64 64" class="w-full h-full"><circle cx="32" cy="32" r="24" fill="#22c55e" stroke="#15803d" stroke-width="3"/><rect x="22" y="22" width="20" height="20" rx="4" fill="#15803d"/><polygon points="24,12 32,4 40,12" fill="#facc15"/></svg>`,
 
             // Full-Body 2D Castle & Princess Tower Models
             tower_king_blue: `<svg ${SVG_NS} viewBox="0 0 80 80" class="w-full h-full"><rect x="14" y="22" width="52" height="48" rx="6" fill="#94a3b8" stroke="#0f172a" stroke-width="3.5"/><rect x="14" y="16" width="10" height="10" fill="#cbd5e1" stroke="#0f172a" stroke-width="2.5"/><rect x="35" y="16" width="10" height="10" fill="#cbd5e1" stroke="#0f172a" stroke-width="2.5"/><rect x="56" y="16" width="10" height="10" fill="#cbd5e1" stroke="#0f172a" stroke-width="2.5"/><rect x="20" y="28" width="40" height="36" rx="4" fill="#1d4ed8"/><rect x="32" y="48" width="16" height="22" rx="8" fill="#451a03" stroke="#0f172a" stroke-width="2.5"/><rect x="34" y="6" width="12" height="16" rx="3" fill="#1e293b" stroke="#facc15" stroke-width="2.5"/><path d="M24 34l5-10 11 6 11-6 5 10z" fill="#facc15" stroke="#78350f" stroke-width="2"/></svg>`,
@@ -1246,13 +1248,29 @@
                     return `<svg ${SVG_NS} viewBox="0 0 80 80" class="w-full h-full"><rect x="30" y="56" width="8" height="14" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/><rect x="42" y="56" width="8" height="14" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/><path d="M26 34l14-4 14 4 2 22H24z" fill="#0f172a" stroke="#000" stroke-width="3"/><path d="M22 24c0-10 36-10 36 0v8H22z" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/><circle cx="40" cy="24" r="10" fill="#fed7aa"/><rect x="30" y="20" width="20" height="6" fill="#0f172a"/><circle cx="36" cy="23" r="2" fill="#fff"/><circle cx="44" cy="23" r="2" fill="#fff"/><path d="M52 38l12 12" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/><path d="M12 40c10-15 25-15 35 0" fill="none" stroke="#14b8a6" stroke-width="3" opacity="0.6"/></svg>`;
                 case 'magicarcher':
                     return `<svg ${SVG_NS} viewBox="0 0 80 80" class="w-full h-full"><rect x="32" y="56" width="6" height="14" rx="3" fill="#334155" stroke="#0f172a" stroke-width="2.5"/><rect x="42" y="56" width="6" height="14" rx="3" fill="#334155" stroke="#0f172a" stroke-width="2.5"/><path d="M28 34l12-4 12 4 4 22H24z" fill="#06b6d4" stroke="#164e63" stroke-width="3"/><circle cx="40" cy="21" r="11" fill="#fed7aa" stroke="#0f172a" stroke-width="2.5"/><path d="M26 15c6-10 22-10 28 0z" fill="#1e293b" stroke="#0f172a" stroke-width="2"/><path d="M50 20c15 10 15 30 0 40" fill="none" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/><line x1="30" y1="40" x2="65" y2="40" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/><polygon points="65,37 72,40 65,43" fill="#67e8f9"/></svg>`;
+                case 'prince':
+                    return `<svg ${SVG_NS} viewBox="0 0 80 80" class="w-full h-full">
+                        <ellipse cx="40" cy="50" rx="24" ry="16" fill="#78350f" stroke="#0f172a" stroke-width="3"/>
+                        <circle cx="40" cy="20" r="14" fill="#facc15" stroke="#0f172a" stroke-width="3"/>
+                        <rect x="25" y="28" width="30" height="24" rx="4" fill="${teamColor}" stroke="#0f172a" stroke-width="3"/>
+                        <rect x="36" y="8" width="8" height="12" fill="#ef4444"/>
+                        <line x1="55" y1="20" x2="80" y2="20" stroke="#f1f5f9" stroke-width="6" stroke-linecap="round"/>
+                        <polygon points="80,16 90,20 80,24" fill="#facc15"/>
+                    </svg>`;
+                case 'dartgoblin':
+                    return `<svg ${SVG_NS} viewBox="0 0 80 80" class="w-full h-full">
+                        <circle cx="40" cy="22" r="12" fill="#22c55e" stroke="#0f172a" stroke-width="2.5"/>
+                        <rect x="28" y="34" width="24" height="26" rx="6" fill="#15803d" stroke="#0f172a" stroke-width="3"/>
+                        <polygon points="30,12 40,2 50,12" fill="#facc15"/>
+                        <rect x="48" y="24" width="24" height="6" fill="#facc15" stroke="#a16207" stroke-width="2"/>
+                    </svg>`;
                 default:
                     return '';
             }
         }
 
         // Populate card preview SVG keys for UI deck & shop cards
-        const UNIT_IDS = ['knight', 'archers', 'giant', 'skarmy', 'valkyrie', 'musketeer', 'dragon', 'minipekka', 'hogrider', 'wizard', 'goblins', 'bomber', 'pekka', 'minions', 'balloon', 'golem', 'sparky', 'megaknight', 'bats', 'princess', 'guards', 'icewizard', 'executioner', 'darkprince', 'lumberjack', 'bowler', 'infernodragon', 'bandit', 'magicarcher'];
+        const UNIT_IDS = ['knight', 'archers', 'giant', 'skarmy', 'valkyrie', 'musketeer', 'dragon', 'minipekka', 'hogrider', 'wizard', 'goblins', 'bomber', 'pekka', 'minions', 'balloon', 'golem', 'sparky', 'megaknight', 'bats', 'princess', 'guards', 'icewizard', 'executioner', 'darkprince', 'lumberjack', 'bowler', 'infernodragon', 'bandit', 'magicarcher', 'prince', 'dartgoblin'];
         UNIT_IDS.forEach(uid => {
             SVG_ART[`card_${uid}`] = buildCharacterModelSvg(uid, '#2563eb', '#1e3a8a');
             SVG_ART[`unit_${uid}_blue`] = buildCharacterModelSvg(uid, '#2563eb', '#1e3a8a');
@@ -1304,7 +1322,7 @@
            ============================================================================ */
         const StorageManager = (() => {
             let db = null;
-            const DB_NAME = 'CrownClashDB';
+            const DB_NAME = 'CrownClashDB_v3';
             const STORE_NAME = 'SaveData';
 
             function makeAccountKey(name, email) {
@@ -1332,7 +1350,7 @@
 
             function putRecord(key, value) {
                 try {
-                    localStorage.setItem(`cc_v86_${key}`, JSON.stringify(value));
+                    localStorage.setItem(`cc_v87_${key}`, JSON.stringify(value));
                 } catch (e) {}
                 if (db) {
                     try {
@@ -1355,7 +1373,7 @@
                     } catch (e) {}
                 }
                 try {
-                    const ls = localStorage.getItem(`cc_v86_${key}`) || (key === 'profile' ? localStorage.getItem('crown_clash_save_v6') : null);
+                    const ls = localStorage.getItem(`cc_v87_${key}`) || localStorage.getItem(`cc_v86_${key}`) || (key === 'profile' ? localStorage.getItem('crown_clash_save_v6') : null);
                     return ls ? JSON.parse(ls) : null;
                 } catch (e) {
                     return null;
@@ -1383,7 +1401,7 @@
                 async clearAll() {
                     try {
                         Object.keys(localStorage).forEach(k => {
-                            if (k.startsWith('cc_v86_') || k === 'crown_clash_save_v6') {
+                            if (k.startsWith('cc_v87_') || k.startsWith('cc_v86_') || k === 'crown_clash_save_v6') {
                                 localStorage.removeItem(k);
                             }
                         });
@@ -1468,205 +1486,217 @@
             knight: {
                 id: 'knight', name: 'Knight', cost: 3, rarity: 'common', artKey: 'card_knight', unitKey: 'knight',
                 type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 1,
-                hp: 620, dmg: 76, hitSpeed: 1.1, speed: 52, range: 22, radius: 18, mass: 1.8, splash: 0,
+                hp: 650, dmg: 85, hitSpeed: 1.1, speed: 52, range: 22, radius: 18, mass: 1.8, splash: 0,
                 color: '#94a3b8', desc: 'Tough melee fighter with balanced hitpoints and reliable sword strikes.'
             },
             archers: {
                 id: 'archers', name: 'Archers', cost: 3, rarity: 'common', artKey: 'card_archers', unitKey: 'archers',
                 type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 2,
-                hp: 215, dmg: 55, hitSpeed: 1.0, speed: 56, range: 145, radius: 14, mass: 1.2, splash: 0,
+                hp: 240, dmg: 65, hitSpeed: 1.0, speed: 56, range: 145, radius: 14, mass: 1.2, splash: 0,
                 color: '#f472b6', desc: 'Deploys a pair of nimble ranged archers to snipe ground and air foes.'
             },
             arrows: {
                 id: 'arrows', name: 'Arrows', cost: 3, rarity: 'common', artKey: 'card_arrows',
-                type: 'spell', radius: 105, dmg: 135,
+                type: 'spell', radius: 105, dmg: 150,
                 color: '#60a5fa', desc: 'Fires a volley of 14 steel-tipped arrows across a huge area.'
             },
             skarmy: {
                 id: 'skarmy', name: 'Skeleton Army', cost: 3, rarity: 'epic', artKey: 'card_skarmy', unitKey: 'skarmy',
-                type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 8,
-                hp: 45, dmg: 22, hitSpeed: 1.0, speed: 68, range: 18, radius: 10, mass: 0.6, splash: 0,
-                color: '#e2e8f0', desc: 'Summons 8 fragile skeletons. Great against tanks, weak to splash!'
+                type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 10,
+                hp: 50, dmg: 25, hitSpeed: 1.0, speed: 68, range: 18, radius: 10, mass: 0.6, splash: 0,
+                color: '#e2e8f0', desc: 'Summons 10 fragile skeletons. Great against tanks, weak to splash!'
             },
             giant: {
                 id: 'giant', name: 'Giant', cost: 5, rarity: 'rare', artKey: 'card_giant', unitKey: 'giant',
                 type: 'troop', flying: false, riverJumper: false, targetBuildings: true, count: 1,
-                hp: 2100, dmg: 125, hitSpeed: 1.5, speed: 34, range: 26, radius: 24, mass: 4.5, splash: 0,
+                hp: 2400, dmg: 140, hitSpeed: 1.5, speed: 34, range: 26, radius: 24, mass: 4.5, splash: 0,
                 color: '#d97706', desc: 'Massive tank that ignores enemy troops and marches straight for towers.'
             },
             fireball: {
                 id: 'fireball', name: 'Fireball', cost: 4, rarity: 'rare', artKey: 'card_fireball',
-                type: 'spell', radius: 76, dmg: 245,
+                type: 'spell', radius: 76, dmg: 280,
                 color: '#f97316', desc: 'Incinerates a medium area with high burst damage to troops and towers.'
             },
             valkyrie: {
                 id: 'valkyrie', name: 'Valkyrie', cost: 4, rarity: 'rare', artKey: 'card_valkyrie', unitKey: 'valkyrie',
                 type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 1,
-                hp: 950, dmg: 110, hitSpeed: 1.3, speed: 50, range: 24, radius: 18, mass: 2.0, splash: 44,
+                hp: 1050, dmg: 130, hitSpeed: 1.3, speed: 50, range: 24, radius: 18, mass: 2.0, splash: 44,
                 color: '#fb7185', desc: 'Whirls her axe in a 360-degree spin, shredding swarms like Skeleton Army.'
             },
             musketeer: {
                 id: 'musketeer', name: 'Musketeer', cost: 4, rarity: 'rare', artKey: 'card_musketeer', unitKey: 'musketeer',
                 type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 1,
-                hp: 350, dmg: 105, hitSpeed: 1.1, speed: 50, range: 175, radius: 16, mass: 1.4, splash: 0,
+                hp: 400, dmg: 120, hitSpeed: 1.1, speed: 50, range: 175, radius: 16, mass: 1.4, splash: 0,
                 color: '#818cf8', desc: 'Long-range sharpshooter packing heavy single-target firepower.'
             },
             minipekka: {
                 id: 'minipekka', name: 'Mini P.E.K.K.A', cost: 4, rarity: 'rare', artKey: 'card_minipekka', unitKey: 'minipekka',
                 type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 1,
-                hp: 680, dmg: 250, hitSpeed: 1.35, speed: 62, range: 22, radius: 17, mass: 1.9, splash: 0,
+                hp: 750, dmg: 280, hitSpeed: 1.35, speed: 62, range: 22, radius: 17, mass: 1.9, splash: 0,
                 color: '#38bdf8', desc: 'Armored warrior with devastating heavy blade swings.'
             },
             hogrider: {
                 id: 'hogrider', name: 'Hog Rider', cost: 4, rarity: 'rare', artKey: 'card_hogrider', unitKey: 'hogrider',
                 type: 'troop', flying: false, riverJumper: true, targetBuildings: true, count: 1,
-                hp: 540, dmg: 105, hitSpeed: 1.25, speed: 78, range: 22, radius: 18, mass: 1.8, splash: 0,
+                hp: 600, dmg: 120, hitSpeed: 1.25, speed: 78, range: 22, radius: 18, mass: 1.8, splash: 0,
                 color: '#f472b6', desc: 'Fast building-targeter that leaps straight across the river!'
             },
             dragon: {
                 id: 'dragon', name: 'Baby Dragon', cost: 4, rarity: 'epic', artKey: 'card_dragon', unitKey: 'dragon',
                 type: 'troop', flying: true, riverJumper: false, targetBuildings: false, count: 1,
-                hp: 540, dmg: 72, hitSpeed: 1.3, speed: 60, range: 115, radius: 20, mass: 1.7, splash: 40,
+                hp: 600, dmg: 85, hitSpeed: 1.3, speed: 60, range: 115, radius: 20, mass: 1.7, splash: 40,
                 color: '#34d399', desc: 'Flying beast that glides over the river and breathes splash fireballs.'
             },
             wizard: {
                 id: 'wizard', name: 'Wizard', cost: 5, rarity: 'rare', artKey: 'card_wizard', unitKey: 'wizard',
                 type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 1,
-                hp: 420, dmg: 110, hitSpeed: 1.3, speed: 50, range: 145, radius: 16, mass: 1.4, splash: 48,
+                hp: 450, dmg: 130, hitSpeed: 1.3, speed: 50, range: 145, radius: 16, mass: 1.4, splash: 48,
                 color: '#f97316', desc: 'Master of fire magic who blasts enemy ground and air crowds with splash.'
             },
             goblins: {
                 id: 'goblins', name: 'Goblins', cost: 2, rarity: 'common', artKey: 'card_goblins', unitKey: 'goblins',
-                type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 3,
-                hp: 120, dmg: 70, hitSpeed: 1.0, speed: 85, range: 18, radius: 12, mass: 0.8, splash: 0,
-                color: '#22c55e', desc: 'Three fast, unarmored melee attackers. Great for quick damage and distraction!'
+                type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 4,
+                hp: 130, dmg: 80, hitSpeed: 1.0, speed: 85, range: 18, radius: 12, mass: 0.8, splash: 0,
+                color: '#22c55e', desc: 'Four fast, unarmored melee attackers. Great for quick damage and distraction!'
             },
             bomber: {
                 id: 'bomber', name: 'Bomber', cost: 3, rarity: 'common', artKey: 'card_bomber', unitKey: 'bomber',
                 type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 1,
-                hp: 220, dmg: 135, hitSpeed: 1.6, speed: 50, range: 115, radius: 14, mass: 1.2, splash: 35,
+                hp: 250, dmg: 150, hitSpeed: 1.6, speed: 50, range: 115, radius: 14, mass: 1.2, splash: 35,
                 color: '#e2e8f0', desc: 'Tosses explosive bombs that deal heavy area damage to ground troops.'
             },
             pekka: {
                 id: 'pekka', name: 'P.E.K.K.A', cost: 7, rarity: 'epic', artKey: 'card_pekka', unitKey: 'pekka',
                 type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 1,
-                hp: 2350, dmg: 480, hitSpeed: 1.8, speed: 38, range: 24, radius: 24, mass: 5.5, splash: 0,
+                hp: 2600, dmg: 550, hitSpeed: 1.8, speed: 38, range: 24, radius: 24, mass: 5.5, splash: 0,
                 color: '#1e293b', desc: 'A heavily armored, slow-moving melee fighter. Deals massive damage per swing!'
             },
             lightning: {
                 id: 'lightning', name: 'Lightning', cost: 6, rarity: 'epic', artKey: 'card_lightning',
-                type: 'spell', radius: 55, dmg: 650,
+                type: 'spell', radius: 55, dmg: 700,
                 color: '#facc15', desc: 'Strikes a medium area with devastating concentrated damage.'
             },
             zap: {
                 id: 'zap', name: 'Zap', cost: 2, rarity: 'common', artKey: 'card_zap',
-                type: 'spell', radius: 45, dmg: 160,
+                type: 'spell', radius: 45, dmg: 180,
                 color: '#38bdf8', desc: 'A quick jolt of electricity that deals instant burst damage in a small area.'
             },
             minions: {
                 id: 'minions', name: 'Minions', cost: 3, rarity: 'common', artKey: 'card_minions', unitKey: 'minions',
                 type: 'troop', flying: true, riverJumper: false, targetBuildings: false, count: 3,
-                hp: 140, dmg: 60, hitSpeed: 1.0, speed: 75, range: 18, radius: 14, mass: 0.9, splash: 0,
+                hp: 160, dmg: 70, hitSpeed: 1.0, speed: 75, range: 18, radius: 14, mass: 0.9, splash: 0,
                 color: '#3b82f6', desc: 'Three fast, unarmored flying attackers. Perfect for swarming ground targets.'
             },
             balloon: {
                 id: 'balloon', name: 'Balloon', cost: 5, rarity: 'epic', artKey: 'card_balloon', unitKey: 'balloon',
                 type: 'troop', flying: true, riverJumper: false, targetBuildings: true, count: 1,
-                hp: 1100, dmg: 750, hitSpeed: 3.0, speed: 45, range: 18, radius: 24, mass: 3.5, splash: 0,
+                hp: 1200, dmg: 800, hitSpeed: 3.0, speed: 45, range: 18, radius: 24, mass: 3.5, splash: 0,
                 color: '#ef4444', desc: 'A heavy flying unit that bypasses troops and drops massive bombs on towers.'
             },
             golem: {
                 id: 'golem', name: 'Golem', cost: 8, rarity: 'legendary', artKey: 'card_golem', unitKey: 'golem',
                 type: 'troop', flying: false, riverJumper: false, targetBuildings: true, count: 1,
-                hp: 3500, dmg: 185, hitSpeed: 2.5, speed: 28, range: 24, radius: 32, mass: 7.0, splash: 0,
+                hp: 4000, dmg: 200, hitSpeed: 2.5, speed: 28, range: 24, radius: 32, mass: 7.0, splash: 0,
                 color: '#64748b', desc: 'A colossal rock monster that slowly marches toward buildings.'
             },
             sparky: {
                 id: 'sparky', name: 'Sparky', cost: 6, rarity: 'epic', artKey: 'card_sparky', unitKey: 'sparky',
                 type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 1,
-                hp: 950, dmg: 1100, hitSpeed: 5.0, speed: 30, range: 135, radius: 22, mass: 3.5, splash: 45,
+                hp: 1000, dmg: 1200, hitSpeed: 5.0, speed: 30, range: 135, radius: 22, mass: 3.5, splash: 45,
                 color: '#facc15', desc: 'Charges up slowly then unleashes an absolutely devastating blast of area damage.'
             },
             megaknight: {
                 id: 'megaknight', name: 'Mega Knight', cost: 7, rarity: 'legendary', artKey: 'card_megaknight', unitKey: 'megaknight',
                 type: 'troop', flying: false, riverJumper: true, targetBuildings: false, count: 1,
-                hp: 2400, dmg: 220, hitSpeed: 1.7, speed: 45, range: 24, radius: 26, mass: 6.0, splash: 50,
+                hp: 2600, dmg: 250, hitSpeed: 1.7, speed: 45, range: 24, radius: 26, mass: 6.0, splash: 50,
                 color: '#1e293b', desc: 'Heavily armored bruiser that stomps crowds and leaps over the river.'
             },
             bats: {
                 id: 'bats', name: 'Bats', cost: 2, rarity: 'common', artKey: 'card_bats', unitKey: 'bats',
-                type: 'troop', flying: true, riverJumper: false, targetBuildings: false, count: 5,
-                hp: 65, dmg: 32, hitSpeed: 1.1, speed: 85, range: 16, radius: 10, mass: 0.5, splash: 0,
-                color: '#4c1d95', desc: 'Five tiny flying creatures. Weak alone, but deadly as a rapid swarm!'
+                type: 'troop', flying: true, riverJumper: false, targetBuildings: false, count: 6,
+                hp: 75, dmg: 40, hitSpeed: 1.1, speed: 85, range: 16, radius: 10, mass: 0.5, splash: 0,
+                color: '#4c1d95', desc: 'Six tiny flying creatures. Weak alone, but deadly as a rapid swarm!'
             },
             princess: {
                 id: 'princess', name: 'Princess', cost: 3, rarity: 'legendary', artKey: 'card_princess', unitKey: 'princess',
                 type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 1,
-                hp: 215, dmg: 120, hitSpeed: 3.0, speed: 45, range: 220, radius: 14, mass: 1.2, splash: 35,
+                hp: 250, dmg: 140, hitSpeed: 3.0, speed: 45, range: 220, radius: 14, mass: 1.2, splash: 35,
                 color: '#f97316', desc: 'Shoots flaming arrows from incredibly long range. Fragile but potent.'
             },
             guards: {
                 id: 'guards', name: 'Guards', cost: 3, rarity: 'epic', artKey: 'card_guards', unitKey: 'guards',
                 type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 3,
-                hp: 210, dmg: 65, hitSpeed: 1.2, speed: 55, range: 22, radius: 13, mass: 1.0, splash: 0,
+                hp: 250, dmg: 75, hitSpeed: 1.2, speed: 55, range: 22, radius: 13, mass: 1.0, splash: 0,
                 color: '#cbd5e1', desc: 'Three bone brothers with shields. Tough to crack!'
             },
             icewizard: {
                 id: 'icewizard', name: 'Ice Wizard', cost: 3, rarity: 'legendary', artKey: 'card_icewizard', unitKey: 'icewizard',
                 type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 1,
-                hp: 440, dmg: 65, hitSpeed: 1.4, speed: 50, range: 135, radius: 15, mass: 1.3, splash: 45,
+                hp: 500, dmg: 75, hitSpeed: 1.4, speed: 50, range: 135, radius: 15, mass: 1.3, splash: 45,
                 color: '#38bdf8', desc: 'Casts icy magic that deals area damage to chill the enemy advance.'
             },
             executioner: {
                 id: 'executioner', name: 'Executioner', cost: 5, rarity: 'epic', artKey: 'card_executioner', unitKey: 'executioner',
                 type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 1,
-                hp: 860, dmg: 140, hitSpeed: 2.2, speed: 45, range: 145, radius: 18, mass: 1.8, splash: 70,
+                hp: 950, dmg: 160, hitSpeed: 2.2, speed: 45, range: 145, radius: 18, mass: 1.8, splash: 70,
                 color: '#0f172a', desc: 'Throws his axe like a boomerang, striking all enemies in a wide path!'
             },
             darkprince: {
                 id: 'darkprince', name: 'Dark Prince', cost: 4, rarity: 'epic', artKey: 'card_darkprince', unitKey: 'darkprince',
                 type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 1,
-                hp: 780, dmg: 145, hitSpeed: 1.3, speed: 65, range: 24, radius: 18, mass: 2.2, splash: 35,
+                hp: 850, dmg: 160, hitSpeed: 1.3, speed: 65, range: 24, radius: 18, mass: 2.2, splash: 35,
                 color: '#1e293b', desc: 'Armored fighter who deals splash damage with his trusty mace.'
             },
             lumberjack: {
                 id: 'lumberjack', name: 'Lumberjack', cost: 4, rarity: 'legendary', artKey: 'card_lumberjack', unitKey: 'lumberjack',
                 type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 1,
-                hp: 1060, dmg: 200, hitSpeed: 0.8, speed: 85, range: 18, radius: 16, mass: 1.8, splash: 0,
+                hp: 1100, dmg: 220, hitSpeed: 0.8, speed: 85, range: 18, radius: 16, mass: 1.8, splash: 0,
                 color: '#8b5cf6', desc: 'Chops down enemies with blistering speed!'
             },
             bowler: {
                 id: 'bowler', name: 'Bowler', cost: 5, rarity: 'epic', artKey: 'card_bowler', unitKey: 'bowler',
                 type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 1,
-                hp: 1600, dmg: 240, hitSpeed: 2.5, speed: 40, range: 120, radius: 22, mass: 3.5, splash: 65,
+                hp: 1700, dmg: 260, hitSpeed: 2.5, speed: 40, range: 120, radius: 22, mass: 3.5, splash: 65,
                 color: '#3b82f6', desc: 'Tosses massive boulders that roll and splash everything in their path.'
             },
             infernodragon: {
                 id: 'infernodragon', name: 'Inferno Dragon', cost: 4, rarity: 'legendary', artKey: 'card_infernodragon', unitKey: 'infernodragon',
                 type: 'troop', flying: true, riverJumper: false, targetBuildings: false, count: 1,
-                hp: 850, dmg: 85, hitSpeed: 0.4, speed: 50, range: 100, radius: 20, mass: 2.5, splash: 0,
+                hp: 950, dmg: 95, hitSpeed: 0.4, speed: 50, range: 100, radius: 20, mass: 2.5, splash: 0,
                 color: '#ef4444', desc: 'Shoots a concentrated beam of fire that melts heavily armored tanks.'
             },
             bandit: {
                 id: 'bandit', name: 'Bandit', cost: 3, rarity: 'legendary', artKey: 'card_bandit', unitKey: 'bandit',
                 type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 1,
-                hp: 750, dmg: 160, hitSpeed: 1.0, speed: 70, range: 18, radius: 14, mass: 1.5, splash: 0,
+                hp: 800, dmg: 180, hitSpeed: 1.0, speed: 70, range: 18, radius: 14, mass: 1.5, splash: 0,
                 color: '#14b8a6', desc: 'Dashes to her target with incredible speed!'
             },
             magicarcher: {
                 id: 'magicarcher', name: 'Magic Archer', cost: 4, rarity: 'legendary', artKey: 'card_magicarcher', unitKey: 'magicarcher',
                 type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 1,
-                hp: 440, dmg: 111, hitSpeed: 1.1, speed: 50, range: 165, radius: 15, mass: 1.3, splash: 0,
+                hp: 480, dmg: 130, hitSpeed: 1.1, speed: 50, range: 165, radius: 15, mass: 1.3, splash: 0,
                 color: '#06b6d4', desc: 'Shoots magical arrows that pierce through multiple enemies.'
+            },
+            prince: {
+                id: 'prince', name: 'Prince', cost: 5, rarity: 'epic', artKey: 'card_prince', unitKey: 'prince',
+                type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 1,
+                hp: 1300, dmg: 280, hitSpeed: 1.4, speed: 75, range: 22, radius: 18, mass: 2.2, splash: 0,
+                color: '#eab308', desc: 'Charges into battle with his lance! Deals heavy damage.'
+            },
+            dartgoblin: {
+                id: 'dartgoblin', name: 'Dart Goblin', cost: 3, rarity: 'rare', artKey: 'card_dartgoblin', unitKey: 'dartgoblin',
+                type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 1,
+                hp: 220, dmg: 85, hitSpeed: 0.7, speed: 85, range: 175, radius: 14, mass: 1.0, splash: 0,
+                color: '#22c55e', desc: 'Runs fast, shoots fast, and chews gum. Highly dangerous from afar.'
             },
             poison: {
                 id: 'poison', name: 'Poison', cost: 4, rarity: 'epic', artKey: 'card_poison',
-                type: 'spell', radius: 95, dmg: 220,
+                type: 'spell', radius: 95, dmg: 250,
                 color: '#84cc16', desc: 'Covers an area in deadly toxin, dealing heavy damage instantly.' 
             },
             earthquake: {
                 id: 'earthquake', name: 'Earthquake', cost: 3, rarity: 'rare', artKey: 'card_earthquake',
-                type: 'spell', radius: 85, dmg: 180,
+                type: 'spell', radius: 85, dmg: 200,
                 color: '#a16207', desc: 'Deals heavy damage to buildings and shakes the ground in a wide radius.'
             }
         };
@@ -1712,10 +1742,8 @@
             return RANKS[0];
         }
 
-        function getWeekNumber(d) {
-            d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
-            d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay()||7));
-            return Math.ceil((((d - new Date(Date.UTC(d.getUTCFullYear(),0,1))) / 86400000) + 1)/7);
+        function getDayString() {
+            return new Date().toDateString();
         }
 
         // Default Player Profile
@@ -1730,7 +1758,7 @@
                 wins: 0,
                 gold: 0,
                 gems: 0,
-                lastWeek: getWeekNumber(new Date()),
+                lastDay: getDayString(),
                 unlockedEmotes: ['emote_cheer', 'emote_gg', 'emote_rage', 'emote_cry'],
                 activeEmotes: ['emote_cheer', 'emote_gg', 'emote_rage', 'emote_cry'],
                 collection: {
@@ -1749,9 +1777,12 @@
                     null
                 ],
                 quests: [
-                    { id: 'q_win', title: 'Arena Conqueror', desc: 'Win 1 Battle (AI or Online)', target: 1, progress: 0, rewardStars: 2, rewardGold: 85, rewardGems: 2, claimed: false },
-                    { id: 'q_cards', title: 'Tactical Deployer', desc: 'Play 10 Cards in Battle', target: 10, progress: 0, rewardStars: 1, rewardGold: 60, rewardGems: 1, claimed: false },
-                    { id: 'q_towers', title: 'Tower Demolisher', desc: 'Destroy 3 Enemy Towers', target: 3, progress: 0, rewardStars: 2, rewardGold: 110, rewardGems: 3, claimed: false }
+                    { id: 'q_win', title: 'Arena Conqueror', desc: 'Win 1 Battle (AI or Online)', baseTarget: 1, target: 1, progress: 0, rewardStars: 2, rewardGold: 85, rewardGems: 2, claimed: false },
+                    { id: 'q_cards', title: 'Tactical Deployer', desc: 'Play 10 Cards in Battle', baseTarget: 10, target: 10, progress: 0, rewardStars: 1, rewardGold: 60, rewardGems: 1, claimed: false },
+                    { id: 'q_towers', title: 'Tower Demolisher', desc: 'Destroy 3 Enemy Towers', baseTarget: 3, target: 3, progress: 0, rewardStars: 2, rewardGold: 110, rewardGems: 3, claimed: false },
+                    { id: 'q_spells', title: 'Spell Caster', desc: 'Play 5 Spells', baseTarget: 5, target: 5, progress: 0, rewardStars: 1, rewardGold: 50, rewardGems: 1, claimed: false },
+                    { id: 'q_dmg', title: 'Heavy Hitter', desc: 'Deal 5000 Damage', baseTarget: 5000, target: 5000, progress: 0, rewardStars: 3, rewardGold: 150, rewardGems: 4, claimed: false },
+                    { id: 'q_play', title: 'Veteran', desc: 'Play 3 Matches', baseTarget: 3, target: 3, progress: 0, rewardStars: 2, rewardGold: 90, rewardGems: 2, claimed: false }
                 ],
                 dailyShop: {
                     dateKey: '',
@@ -1772,6 +1803,8 @@
     }
 
     let player = createDefaultPlayer();
+    let inspectingCardId = null;
+    let swappingCardId = null;
 
     async function persistSave() {
         try {
@@ -1829,13 +1862,14 @@
             if (tab === 'leaderboard') renderLeaderboard();
         }
 
-        function checkWeeklyReset() {
-            const currentWeek = getWeekNumber(new Date());
-            if (player.lastWeek !== currentWeek) {
-                player.lastWeek = currentWeek;
-                player.quests.forEach(q => { q.progress = 0; q.claimed = false; });
+        function checkDailyReset() {
+            const today = getDayString();
+            if (player.lastDay !== today) {
+                player.lastDay = today;
+                player.quests.forEach(q => { q.progress = 0; q.claimed = false; q.target = q.baseTarget; });
+                player.dailyShop.dateKey = '';
                 persistSave();
-                showToast("Weekly Quests Reset!");
+                showToast("Daily Quests Reset!");
             }
         }
 
@@ -1852,7 +1886,7 @@
                 player.dailyShop.dateKey = today;
                 player.dailyShop.items = [];
                 const allIds = Object.keys(CARD_DB);
-                for(let i=0; i<4; i++) {
+                for(let i=0; i<6; i++) {
                     const card = CARD_DB[allIds[Math.floor(Math.random()*allIds.length)]];
                     const isLegendary = card.rarity === 'legendary';
                     const isEpic = card.rarity === 'epic';
@@ -1908,13 +1942,15 @@
             // Chest Shop
             const chestGrid = document.getElementById('chest-shop-grid');
             chestGrid.innerHTML = '';
+            const MAX_DAILY_CHEST_BUYS = 8;
             document.getElementById('chest-daily-limit-badge').textContent = `${MAX_DAILY_CHEST_BUYS - player.dailyChestBuys.count} / ${MAX_DAILY_CHEST_BUYS} Left Today`;
 
-            [3, 4].forEach(stars => {
+            [1, 2, 3, 4].forEach(stars => {
                 const tier = STAR_CHEST_TIERS[stars];
                 const limitReached = player.dailyChestBuys.count >= MAX_DAILY_CHEST_BUYS;
                 
-                let cost = stars === 4 ? 100 : 50; 
+                const costs = { 1: 15, 2: 30, 3: 60, 4: 120 };
+                let cost = costs[stars]; 
                 tier.gemCost = cost; 
 
                 const el = document.createElement('div');
@@ -1966,20 +2002,6 @@
                     if (kp.id !== player.peerId) {
                         entries.push({...kp, isLivePlayer: true});
                     }
-                });
-            }
-            
-            // Add some bots to fill it out
-            const botNames = ['Royal King', 'Goblin Slayer', 'Pekka Boss', 'Magic Master', 'Arena Champ'];
-            for(let i=0; i<5; i++) {
-                entries.push({
-                    id: 'bot_'+i,
-                    name: botNames[i],
-                    trophies: Math.max(0, player.trophies + (Math.random()*200 - 100)),
-                    wins: Math.floor(Math.random()*50),
-                    deck: ['knight', 'archers', 'giant', 'fireball', 'skarmy', 'arrows'].sort(() => Math.random()-0.5),
-                    isSelf: false,
-                    isLivePlayer: false
                 });
             }
 
@@ -2049,7 +2071,7 @@
         }
 
         function refreshHubUI() {
-            checkWeeklyReset();
+            checkDailyReset();
             const arena = getCurrentArena(player.trophies);
             const rank = getPlayerRank(player.trophies);
             
@@ -2600,6 +2622,7 @@
             const q = player.quests.find(item => item.id === questId);
             if (q && !q.claimed) {
                 q.progress += amount;
+                if (q.progress > q.target) q.progress = q.target;
                 persistSave();
             }
         }
@@ -2934,9 +2957,12 @@
                 role,
                 opponentName,
                 arenaTheme,
-                timeLeft: 180, // Extended match time to 3 minutes
+                timeLeft: 300, // 5 minutes!
                 overtime: false,
                 doubleElixirAnnounced: false,
+                winnerDeclared: null,
+                winReason: '',
+                endTimer: 0,
                 lastFrame: performance.now(),
                 syncTimer: 0,
                 screenShake: 0,
@@ -2984,8 +3010,6 @@
                         executeDeployEvent(msg);
                     } else if (msg.type === 'emote') {
                         spawnEmoteBubble(msg.team, msg.emoteKey);
-                    } else if (msg.type === 'game_over') {
-                        finishBattle(msg.winnerRole, msg.reason, true, msg);
                     } else if (msg.type === 'forfeit') {
                         finishBattle(battleState.role, 'Opponent Forfeited!');
                     } else if (msg.type === 'sync' && battleState.role === 'p2') {
@@ -3001,7 +3025,11 @@
                             msg.towers.forEach(st => {
                                 const localT = battleState.towers.find(t => t.id === st.id);
                                 if (localT) {
-                                    localT.hp = st.hp;
+                                    if (localT.hp > 0 && st.hp <= 0) {
+                                        damageEntity(localT, localT.hp, 'p1'); // Trigger explosion cleanly from sync
+                                    } else {
+                                        localT.hp = st.hp;
+                                    }
                                     localT.awakened = st.awakened;
                                 }
                             });
@@ -3220,6 +3248,10 @@
                 showToast('Wait for battle countdown!');
                 return false;
             }
+            if (battleState.winnerDeclared) {
+                showToast('Match is over!');
+                return false;
+            }
             const cardId = battleState.hand[handIdx];
             if (!cardId) return false;
             const card = CARD_DB[cardId];
@@ -3243,6 +3275,9 @@
             renderBattleHand();
 
             incrementQuest('q_cards', 1);
+            if (card.type === 'spell') {
+                incrementQuest('q_spells', 1);
+            }
 
             const serverPos = toServerPos(localX, localY);
 
@@ -3507,19 +3542,19 @@
             }
 
             // Match Timer & Double Elixir / Sudden Death State
-            if (!(battleState.mode === 'online' && battleState.role === 'p2')) {
+            if (battleState.winnerDeclared === null && !(battleState.mode === 'online' && battleState.role === 'p2')) {
                 battleState.timeLeft = Math.max(0, battleState.timeLeft - dt);
             }
             const mins = Math.floor(battleState.timeLeft / 60);
             const secs = Math.floor(battleState.timeLeft % 60);
             document.getElementById('match-timer').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 
-            const isDoubleElixir = battleState.overtime || battleState.timeLeft <= 60;
+            const isDoubleElixir = battleState.timeLeft <= 120;
             const regenRate = isDoubleElixir ? 0.72 : 0.36;
             document.getElementById('double-elixir-tag').classList.toggle('hidden', !isDoubleElixir);
-            document.getElementById('overtime-tag').classList.toggle('hidden', !battleState.overtime);
+            document.getElementById('overtime-tag').classList.add('hidden'); // Removed Sudden Death dependency
 
-            if (isDoubleElixir && !battleState.doubleElixirAnnounced && !battleState.overtime) {
+            if (isDoubleElixir && !battleState.doubleElixirAnnounced) {
                 battleState.doubleElixirAnnounced = true;
                 triggerBattleBanner('2x DOUBLE ELIXIR!', 'border-fuchsia-400 text-fuchsia-300');
                 SoundFX.starUpgrade();
@@ -3903,7 +3938,7 @@
             battleState.emotes.forEach(em => { em.life -= dt; });
             battleState.emotes = battleState.emotes.filter(em => em.life > 0);
 
-            updateCrownsAndWinCheck();
+            updateCrownsAndWinCheck(dt);
         }
 
         function getNextWaypoint(unit, tx, ty) {
@@ -4036,6 +4071,10 @@
             target.hp = Math.max(0, target.hp - amount);
             target.hitFlash = 1.0;
 
+            if (attackerTeam === battleState.role) {
+                incrementQuest('q_dmg', amount);
+            }
+
             if (player.settings.dmgNumbers) {
                 battleState.floatingTexts.push({
                     x: target.x + (Math.random() * 14 - 7),
@@ -4054,19 +4093,27 @@
             if ((target.kind === 'king' || target.kind === 'princess') && wasAlive && target.hp === 0) {
                 SoundFX.explosion();
                 target.crumble = 1.0; // Trigger the slow crumble animation
-                if (player.settings.shake) battleState.screenShake = 11;
-                battleState.effects.push({ kind: 'explosion', x: target.x, y: target.y, r: 15, maxR: 65, alpha: 1, color: '#facc15' });
-                if (target.kind === 'princess') {
+                
+                if (target.kind === 'king') {
+                    if (player.settings.shake) battleState.screenShake = 25;
+                    for (let i = 0; i < 8; i++) {
+                        battleState.effects.push({ kind: 'explosion', x: target.x + (Math.random()*60-30), y: target.y + (Math.random()*60-30), r: 20, maxR: 120 + Math.random()*50, alpha: 1, color: '#facc15' });
+                        battleState.effects.push({ kind: 'smoke', x: target.x + (Math.random()*80-40), y: target.y + (Math.random()*80-40), r: 15, maxR: 65, alpha: 1, color: '#ef4444' });
+                    }
+                    triggerBattleBanner(attackerTeam === battleState.role ? 'ENEMY KING TOWER DESTROYED!' : 'YOUR KING TOWER DESTROYED!', 'border-amber-400 text-amber-300');
+                } else {
+                    if (player.settings.shake) battleState.screenShake = 11;
+                    battleState.effects.push({ kind: 'explosion', x: target.x, y: target.y, r: 15, maxR: 65, alpha: 1, color: '#facc15' });
                     awakenKingTower(target.team);
-                }
-                if (attackerTeam === battleState.role) {
-                    incrementQuest('q_towers', 1);
-                    triggerBattleBanner('TOWER DESTROYED! +1 CROWN', 'border-amber-400 text-amber-300');
+                    if (attackerTeam === battleState.role) {
+                        incrementQuest('q_towers', 1);
+                        triggerBattleBanner('TOWER DESTROYED! +1 CROWN', 'border-amber-400 text-amber-300');
+                    }
                 }
             }
         }
 
-        function updateCrownsAndWinCheck() {
+        function updateCrownsAndWinCheck(dt) {
             const p1King = battleState.towers.find(t => t.id === 'p1_king');
             const p2King = battleState.towers.find(t => t.id === 'p2_king');
             const p1KingDead = p1King && p1King.hp <= 0;
@@ -4084,30 +4131,49 @@
             document.getElementById('my-crowns').textContent = myCrowns;
             document.getElementById('enemy-crowns').textContent = enemyCrowns;
 
-            // Host Authoritative End-Game & Overtime:
-            // Guest strictly waits for the Host to declare the match is over!
-            if (battleState.mode === 'online' && battleState.role === 'p2') return;
-
-            if (p1Crowns === 3 && p2Crowns < 3) finishBattle('p1', 'Enemy King Tower Destroyed!');
-            else if (p2Crowns === 3 && p1Crowns < 3) finishBattle('p2', 'Your King Tower Destroyed!');
-            else if (p1Crowns === 3 && p2Crowns === 3) finishBattle('draw', 'Mutual Destruction!');
-            else if (battleState.overtime) {
-                if (p1Crowns > p2Crowns) finishBattle('p1', 'Sudden Death Victory!');
-                else if (p2Crowns > p1Crowns) finishBattle('p2', 'Sudden Death Defeat!');
-                else if (battleState.timeLeft <= 0) finishBattle('draw', 'Overtime Ended — Draw!');
-            } else if (battleState.timeLeft <= 0) {
-                if (p1Crowns > p2Crowns) finishBattle('p1', 'Time Up — Victory!');
-                else if (p2Crowns > p1Crowns) finishBattle('p2', 'Time Up — Defeat!');
-                else {
-                    battleState.overtime = true;
-                    battleState.timeLeft = 60;
-                    triggerBattleBanner('SUDDEN DEATH OVERTIME! NEXT TOWER WINS!', 'border-rose-500 text-rose-300');
-                    SoundFX.starUpgrade();
+            if (battleState.winnerDeclared) {
+                battleState.endTimer -= dt;
+                if (battleState.endTimer <= 0) {
+                    battleState.endTimer = 9999; // Prevent multiple calls
+                    finishBattle(battleState.winnerDeclared, battleState.winReason);
                 }
+                return;
+            }
+
+            // Both clients independently evaluate win conditions for extreme robustness
+            if (p1KingDead && !p2KingDead) {
+                battleState.winnerDeclared = 'p2';
+                battleState.winReason = battleState.role === 'p2' ? 'Enemy King Tower Destroyed!' : 'Your King Tower Destroyed!';
+                battleState.endTimer = 3.0; // 3 seconds cinematic delay
+            }
+            else if (p2KingDead && !p1KingDead) {
+                battleState.winnerDeclared = 'p1';
+                battleState.winReason = battleState.role === 'p1' ? 'Enemy King Tower Destroyed!' : 'Your King Tower Destroyed!';
+                battleState.endTimer = 3.0;
+            }
+            else if (p1KingDead && p2KingDead) {
+                battleState.winnerDeclared = 'draw';
+                battleState.winReason = 'Mutual Destruction!';
+                battleState.endTimer = 3.0;
+            }
+            else if (battleState.timeLeft <= 0) {
+                if (p1Crowns > p2Crowns) {
+                    battleState.winnerDeclared = 'p1';
+                    battleState.winReason = battleState.role === 'p1' ? 'Time Up — Victory!' : 'Time Up — Defeat!';
+                } else if (p2Crowns > p1Crowns) {
+                    battleState.winnerDeclared = 'p2';
+                    battleState.winReason = battleState.role === 'p2' ? 'Time Up — Victory!' : 'Time Up — Defeat!';
+                } else {
+                    battleState.winnerDeclared = 'draw';
+                    battleState.winReason = 'Time Up — Draw!';
+                }
+                battleState.endTimer = 3.0;
             }
         }
 
         function updateSmartAI(dt, regenRate) {
+            if (battleState.winnerDeclared) return;
+            
             // Scale AI difficulty based on Player Trophies
             const aiLevelBonus = Math.floor(player.trophies / 250); 
             const aiSpeedMult = Math.max(0.3, 1.0 - (player.trophies / 1500)); 
@@ -4514,58 +4580,34 @@
             ctx.restore();
         }
 
-        function finishBattle(winnerRole, reason, fromNetwork = false, netData = null) {
+        function finishBattle(winnerRole, reason) {
             if (!battleState || !battleState.active) return;
+            battleState.active = false;
             
-            // Host Authoritative Trophies: Ensure Guest perfectly mirrors Host's exact calculations
             let trophiesEarned = 0;
-            let p1Trophies = 0;
-            let p2Trophies = 0;
             const isWin = winnerRole === battleState.role;
             const isDraw = winnerRole === 'draw';
 
-            if (battleState.mode === 'online') {
-                if (battleState.role === 'p1' && !fromNetwork) {
-                    // Host mathematically decides exactly how many trophies change hands
-                    if (isWin) {
-                        p1Trophies = 25 + Math.floor(Math.random() * 6);
-                        p2Trophies = -Math.floor(10 + Math.random() * 10);
-                    } else if (!isDraw) {
-                        p1Trophies = -Math.floor(10 + Math.random() * 10);
-                        p2Trophies = 25 + Math.floor(Math.random() * 6);
-                    }
-                    Network.sendGameMsg({ type: 'game_over', winnerRole, reason, p1Trophies, p2Trophies });
-                    trophiesEarned = p1Trophies;
-                } else if (fromNetwork && netData) {
-                    // Guest accepts Host's exact ruling
-                    trophiesEarned = (battleState.role === 'p2') ? netData.p2Trophies : netData.p1Trophies;
-                } else if (battleState.role === 'p2' && !fromNetwork) {
-                    // Guest forcibly ended game locally (e.g. Surrender button)
-                    if (isWin) trophiesEarned = 25 + Math.floor(Math.random() * 6);
-                    else if (!isDraw) trophiesEarned = -Math.floor(10 + Math.random() * 10);
-                }
-            } else {
-                // AI match uses local random calculations
-                if (isWin) trophiesEarned = 25 + Math.floor(Math.random() * 6);
-                else if (!isDraw) trophiesEarned = -Math.floor(10 + Math.random() * 10);
+            if (isWin) {
+                trophiesEarned = 25 + Math.floor(Math.random() * 6);
+            } else if (!isDraw) {
+                trophiesEarned = -Math.floor(10 + Math.random() * 10);
             }
-
-            battleState.active = false;
             
             let goldEarned = 0;
             let gemsEarned = 0;
 
             if (isWin) {
                 SoundFX.victory();
-                // FIX: Winning now correctly rewards significantly more gold!
                 goldEarned = 35 + Math.floor(battleState.arenaTheme.bonusGold);
                 if (Math.random() < 0.35) gemsEarned = 2; // Better gem drops for winning
                 player.wins = (Number(player.wins) || 0) + 1;
                 incrementQuest('q_win', 1);
             } else if (!isDraw) {
-                // FIX: Losing now correctly gives a very small consolation amount of gold
                 goldEarned = 5 + Math.floor((battleState.arenaTheme.bonusGold || 0) / 3);
             }
+            
+            incrementQuest('q_play', 1);
 
             player.trophies = Math.max(0, Number(player.trophies || 0) + trophiesEarned);
             player.gold += goldEarned;
@@ -4660,6 +4702,7 @@
         // Sub-tab toggles in Deck Tab
         document.getElementById('btn-subtab-cards').onclick = () => {
             document.getElementById('deck-cards-view').classList.remove('hidden');
+            document.getElementById('deck-cards-view').classList.add('flex');
             document.getElementById('deck-emotes-view').classList.add('hidden');
             document.getElementById('deck-emotes-view').classList.remove('flex');
             document.getElementById('btn-subtab-cards').className = 'flex-1 py-1.5 text-xs font-bold rounded-lg bg-slate-800 text-amber-400 shadow transition';
@@ -4669,6 +4712,7 @@
 
         document.getElementById('btn-subtab-emotes').onclick = () => {
             document.getElementById('deck-cards-view').classList.add('hidden');
+            document.getElementById('deck-cards-view').classList.remove('flex');
             document.getElementById('deck-emotes-view').classList.remove('hidden');
             document.getElementById('deck-emotes-view').classList.add('flex');
             document.getElementById('btn-subtab-cards').className = 'flex-1 py-1.5 text-xs font-bold rounded-lg text-slate-400 hover:text-white transition';
