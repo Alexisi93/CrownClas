@@ -2624,65 +2624,90 @@
                 return client && client.connected ? 'MQTT Live Socket Active' : 'Connecting to MQTT...';
             }
 
-            function connectMQTT(onConn) {
+            function connectMQTT(onConn, onStatus) {
                 if (client && client.connected) {
                     onConn(); return;
                 }
-                client = mqtt.connect('wss://broker.emqx.io:8083/mqtt');
-                client.on('connect', () => {
-                    client.subscribe(MM_TOPIC);
-                    onConn();
-                });
-                client.on('message', (topic, message) => {
-                    try {
-                        const msg = JSON.parse(message.toString());
-                        if (msg.nonce && seenNonces.has(msg.nonce)) return;
-                        if (msg.nonce) seenNonces.add(msg.nonce);
-                        if (msg.sender === player.peerId) return;
 
-                        if (topic === MM_TOPIC && mode === 'queue') {
-                            if (msg.type === 'seeking' && player.peerId < msg.sender) {
-                                // I am host
-                                const code = Math.random().toString(36).substring(2, 8).toUpperCase();
-                                myRoomTopic = 'crwnclsh/v7/room/' + code;
-                                client.subscribe(myRoomTopic);
-                                mode = 'pairing_host';
-                                client.publish(MM_TOPIC, JSON.stringify({
-                                    type: 'pair', nonce: Math.random().toString(), sender: player.peerId,
-                                    guestId: msg.sender, code,
-                                    hostName: player.name, hostTrophies: player.trophies, hostWins: player.wins
-                                }));
-                                if (onMatchReadyCb) onMatchReadyCb('p1', msg.senderName, { name: msg.senderName, trophies: msg.trophies, wins: msg.wins });
-                            } else if (msg.type === 'pair' && msg.guestId === player.peerId) {
-                                // I am guest
-                                myRoomTopic = 'crwnclsh/v7/room/' + msg.code;
-                                client.subscribe(myRoomTopic);
-                                mode = 'pairing_guest';
-                                if (onMatchReadyCb) onMatchReadyCb('p2', msg.hostName, { name: msg.hostName, trophies: msg.hostTrophies, wins: msg.hostWins });
-                            }
-                        } else if (topic === myRoomTopic && mode === 'host') {
-                            if (msg.type === 'guest_join') {
-                                mode = 'in_match';
-                                client.publish(myRoomTopic, JSON.stringify({
-                                    type: 'host_ack', nonce: Math.random().toString(), sender: player.peerId,
-                                    name: player.name, trophies: player.trophies, wins: player.wins
-                                }));
-                                if(onMatchReadyCb) onMatchReadyCb('p1', msg.name, msg);
-                            } else if (mode === 'in_match' && onGameMsgCb) {
-                                onGameMsgCb(msg);
-                            }
-                        } else if (topic === myRoomTopic && mode === 'join') {
-                            if (msg.type === 'host_ack') {
-                                mode = 'in_match';
-                                if(onMatchReadyCb) onMatchReadyCb('p2', msg.name, msg);
-                            } else if (mode === 'in_match' && onGameMsgCb) {
-                                onGameMsgCb(msg);
-                            }
-                        } else if (topic === myRoomTopic && mode !== 'queue' && mode !== 'host' && mode !== 'join' && onGameMsgCb) {
-                            onGameMsgCb(msg);
+                // HiveMQ is highly reliable for WSS. EMQX on 8084 is the secure backup.
+                const primaryBroker = 'wss://broker.hivemq.com:8884/mqtt';
+                const fallbackBroker = 'wss://broker.emqx.io:8084/mqtt';
+
+                function attemptConnection(url) {
+                    if (client) {
+                        client.end(true);
+                    }
+                    client = mqtt.connect(url, { connectTimeout: 4500, reconnectPeriod: 2500 });
+                    
+                    client.on('connect', () => {
+                        client.subscribe(MM_TOPIC);
+                        onConn();
+                    });
+
+                    client.on('error', (err) => {
+                        if (url === primaryBroker) {
+                            if (onStatus) onStatus('Primary relay blocked. Routing to fallback...');
+                            attemptConnection(fallbackBroker);
                         }
-                    } catch(e) {}
-                });
+                    });
+
+                    client.on('offline', () => {
+                        if (onStatus && client.reconnecting) onStatus('Relay connection lost. Reconnecting...');
+                    });
+
+                    client.on('message', (topic, message) => {
+                        try {
+                            const msg = JSON.parse(message.toString());
+                            if (msg.nonce && seenNonces.has(msg.nonce)) return;
+                            if (msg.nonce) seenNonces.add(msg.nonce);
+                            if (msg.sender === player.peerId) return;
+
+                            if (topic === MM_TOPIC && mode === 'queue') {
+                                if (msg.type === 'seeking' && player.peerId < msg.sender) {
+                                    // I am host
+                                    const code = Math.random().toString(36).substring(2, 8).toUpperCase();
+                                    myRoomTopic = 'crwnclsh/v7/room/' + code;
+                                    client.subscribe(myRoomTopic);
+                                    mode = 'pairing_host';
+                                    client.publish(MM_TOPIC, JSON.stringify({
+                                        type: 'pair', nonce: Math.random().toString(), sender: player.peerId,
+                                        guestId: msg.sender, code,
+                                        hostName: player.name, hostTrophies: player.trophies, hostWins: player.wins
+                                    }));
+                                    if (onMatchReadyCb) onMatchReadyCb('p1', msg.senderName, { name: msg.senderName, trophies: msg.trophies, wins: msg.wins });
+                                } else if (msg.type === 'pair' && msg.guestId === player.peerId) {
+                                    // I am guest
+                                    myRoomTopic = 'crwnclsh/v7/room/' + msg.code;
+                                    client.subscribe(myRoomTopic);
+                                    mode = 'pairing_guest';
+                                    if (onMatchReadyCb) onMatchReadyCb('p2', msg.hostName, { name: msg.hostName, trophies: msg.hostTrophies, wins: msg.hostWins });
+                                }
+                            } else if (topic === myRoomTopic && mode === 'host') {
+                                if (msg.type === 'guest_join') {
+                                    mode = 'in_match';
+                                    client.publish(myRoomTopic, JSON.stringify({
+                                        type: 'host_ack', nonce: Math.random().toString(), sender: player.peerId,
+                                        name: player.name, trophies: player.trophies, wins: player.wins
+                                    }));
+                                    if(onMatchReadyCb) onMatchReadyCb('p1', msg.name, msg);
+                                } else if (mode === 'in_match' && onGameMsgCb) {
+                                    onGameMsgCb(msg);
+                                }
+                            } else if (topic === myRoomTopic && mode === 'join') {
+                                if (msg.type === 'host_ack') {
+                                    mode = 'in_match';
+                                    if(onMatchReadyCb) onMatchReadyCb('p2', msg.name, msg);
+                                } else if (mode === 'in_match' && onGameMsgCb) {
+                                    onGameMsgCb(msg);
+                                }
+                            } else if (topic === myRoomTopic && mode !== 'queue' && mode !== 'host' && mode !== 'join' && onGameMsgCb) {
+                                onGameMsgCb(msg);
+                            }
+                        } catch(e) {}
+                    });
+                }
+
+                attemptConnection(primaryBroker);
             }
 
             return {
@@ -2711,7 +2736,7 @@
                                 }));
                             }
                         }, 2000);
-                    });
+                    }, onStatus);
                 },
                 hostRoom(onCodeCreated, onMatchReady, onStatus) {
                     mode = 'host';
@@ -2723,7 +2748,7 @@
                         client.subscribe(myRoomTopic);
                         onCodeCreated(code);
                         onStatus('Room live! Waiting for player to enter code...');
-                    });
+                    }, onStatus);
                 },
                 joinRoom(code, onMatchReady, onStatus) {
                     mode = 'join';
@@ -2736,7 +2761,7 @@
                             type: 'guest_join', nonce: Math.random().toString(), sender: player.peerId,
                             name: player.name, trophies: player.trophies, wins: player.wins
                         }));
-                    });
+                    }, onStatus);
                 },
                 reset() {
                     mode = null;
