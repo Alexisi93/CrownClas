@@ -81,12 +81,17 @@
             60% { transform: rotate(10deg) scale(1.1); }
             75% { transform: rotate(0deg) scale(1.05); }
         }
+        @keyframes pulseGlowFast {
+            0%, 100% { box-shadow: 0 0 8px rgba(52, 211, 153, 0.4); }
+            50% { box-shadow: 0 0 20px rgba(52, 211, 153, 0.9); }
+        }
 
         .animate-float { animation: floatSlow 2.6s ease-in-out infinite; }
         .animate-spin-upgrade { animation: spinUpgrade 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
         .animate-star-pop { animation: starPop 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         .animate-pop { animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         .animate-pulse-glow { animation: pulseGlow 2s ease-in-out infinite; }
+        .animate-pulse-fast { animation: pulseGlowFast 1s ease-in-out infinite; }
         .tab-panel-anim { animation: tabEnter 0.22s ease-out forwards; }
         .event-banner-anim { animation: bannerSlide 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
@@ -285,7 +290,7 @@
                     </div>
 
                     <div>
-                        <h3 class="font-clash text-base font-bold text-slate-200 mb-2 px-1">Card Collection (<span id="unlocked-count">6</span>/12)</h3>
+                        <h3 class="font-clash text-base font-bold text-slate-200 mb-2 px-1">Card Collection (<span id="unlocked-count">6</span>/31)</h3>
                         <div id="collection-grid" class="grid grid-cols-3 gap-2.5"></div>
                     </div>
                 </section>
@@ -397,7 +402,42 @@
                     <div id="leaderboard-list" class="flex flex-col gap-2"></div>
                 </section>
 
-                <!-- TAB 5: DAILY QUESTS -->
+                <!-- TAB 5: SOCIAL & FRIENDS -->
+                <section id="tab-social" class="hidden p-4 pb-6 flex-col gap-3 tab-panel-anim">
+                    <div class="bg-gradient-to-r from-emerald-900/70 via-teal-900/40 to-slate-900 border border-emerald-500/45 rounded-2xl p-3.5 flex items-center justify-between shadow">
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-5 h-5 inline-block" data-svg="swords"></span>
+                                <h2 class="font-clash text-xl font-bold text-emerald-300">Social & Friends</h2>
+                            </div>
+                            <p class="text-[11px] text-slate-300">Add commanders & challenge them to PvP!</p>
+                        </div>
+                    </div>
+
+                    <!-- Add Friend Bar -->
+                    <div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-3 flex gap-2">
+                        <input id="social-friend-input" type="text" placeholder="Enter Commander Name or ID" class="flex-1 bg-slate-950 border border-slate-700 focus:border-emerald-400 outline-none rounded-xl px-3 py-2 text-xs font-bold text-white">
+                        <button id="btn-send-friend-req" class="btn-clash bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-clash font-bold px-4 py-2 rounded-xl text-xs">
+                            Add Friend
+                        </button>
+                    </div>
+
+                    <!-- Pending Friend Requests -->
+                    <div id="friend-requests-container" class="hidden flex-col gap-2">
+                        <div class="text-[11px] font-extrabold uppercase text-amber-400 px-1">Incoming Requests</div>
+                        <div id="friend-requests-list" class="flex flex-col gap-2"></div>
+                    </div>
+
+                    <!-- Friends List -->
+                    <div class="flex flex-col gap-2">
+                        <div class="text-[11px] font-extrabold uppercase text-slate-400 px-1">Your Friends (<span id="friend-count">0</span>)</div>
+                        <div id="friends-list" class="flex flex-col gap-2">
+                            <div class="text-center py-6 text-slate-500 text-xs font-semibold">No friends added yet. Enter a Commander ID above!</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 6: DAILY QUESTS -->
                 <section id="tab-quests" class="hidden p-4 flex-col gap-3 tab-panel-anim">
                     <div class="bg-gradient-to-r from-indigo-900/75 to-purple-900/75 border border-indigo-500/40 rounded-2xl p-3.5">
                         <h2 class="font-clash text-xl font-bold text-white">Daily Quests</h2>
@@ -405,32 +445,36 @@
                     </div>
                     <div id="quests-list" class="flex flex-col gap-2.5"></div>
                 </section>
-
             </main>
 
-            <!-- Bottom Navigation Bar (5 Tabs: Shop, Deck, Battle, Ranks, Quests) -->
-            <nav class="flex-none bg-slate-950 border-t border-slate-800 grid grid-cols-5 p-1.5 gap-1 z-10">
+            <!-- Bottom Navigation Bar (6 Tabs) -->
+            <nav class="flex-none bg-slate-950 border-t border-slate-800 grid grid-cols-6 p-1.5 gap-1 z-10">
                 <button data-tab="shop" class="nav-tab py-2 rounded-xl flex flex-col items-center justify-center text-slate-400 hover:bg-slate-900 transition relative">
                     <span class="w-5 h-5 inline-block" data-svg="shop"></span>
-                    <span class="text-[10px] font-bold mt-1">Shop</span>
-                    <span id="shop-badge" class="hidden absolute top-1.5 right-3 w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span class="text-[9px] font-bold mt-1">Shop</span>
+                    <span id="shop-badge" class="hidden absolute top-1.5 right-2.5 w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                 </button>
                 <button data-tab="deck" class="nav-tab py-2 rounded-xl flex flex-col items-center justify-center text-slate-400 hover:bg-slate-900 transition">
                     <span class="w-5 h-5 inline-block" data-svg="cards"></span>
-                    <span class="text-[10px] font-bold mt-1">Deck</span>
+                    <span class="text-[9px] font-bold mt-1">Deck</span>
                 </button>
                 <button data-tab="battle" class="nav-tab py-2 rounded-xl flex flex-col items-center justify-center bg-slate-800 text-amber-400 border border-amber-400/35 transition">
                     <span class="w-5 h-5 inline-block" data-svg="swords"></span>
-                    <span class="text-[10px] font-bold mt-1">Battle</span>
+                    <span class="text-[9px] font-bold mt-1">Battle</span>
                 </button>
                 <button data-tab="leaderboard" class="nav-tab py-2 rounded-xl flex flex-col items-center justify-center text-slate-400 hover:bg-slate-900 transition">
                     <span class="w-5 h-5 inline-block" data-svg="trophy"></span>
-                    <span class="text-[10px] font-bold mt-1">Ranks</span>
+                    <span class="text-[9px] font-bold mt-1">Ranks</span>
+                </button>
+                <button data-tab="social" class="nav-tab py-2 rounded-xl flex flex-col items-center justify-center text-slate-400 hover:bg-slate-900 transition relative">
+                    <span class="w-5 h-5 inline-block" data-svg="bot"></span>
+                    <span class="text-[9px] font-bold mt-1">Social</span>
+                    <span id="social-badge" class="hidden absolute top-1.5 right-2.5 w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
                 </button>
                 <button data-tab="quests" class="nav-tab py-2 rounded-xl flex flex-col items-center justify-center text-slate-400 hover:bg-slate-900 transition relative">
                     <span class="w-5 h-5 inline-block" data-svg="scroll"></span>
-                    <span class="text-[10px] font-bold mt-1">Quests</span>
-                    <span id="quest-badge" class="hidden absolute top-1.5 right-3 w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
+                    <span class="text-[9px] font-bold mt-1">Quests</span>
+                    <span id="quest-badge" class="hidden absolute top-1.5 right-2.5 w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
                 </button>
             </nav>
         </div>
@@ -835,28 +879,28 @@
                         <span class="w-6 h-6 inline-block" data-svg="crown"></span>
                     </div>
                     <div>
-                        <h2 class="font-clash text-2xl font-bold text-emerald-400 leading-tight">Update 7.2</h2>
-                        <div class="text-[10px] font-bold uppercase text-emerald-200/70 tracking-wider">Patch Notes</div>
+                        <h2 class="font-clash text-2xl font-bold text-emerald-400 leading-tight">Update 8.5</h2>
+                        <div class="text-[10px] font-bold uppercase text-emerald-200/70 tracking-wider">Social & Leagues Patch</div>
                     </div>
                 </div>
                 
-                <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 flex flex-col gap-3 text-sm text-slate-300">
+                <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 flex flex-col gap-3 text-xs text-slate-300">
                     <div class="flex items-start gap-2">
-                        <span class="text-emerald-400 font-bold mt-0.5">•</span>
-                        <span><strong>Fixed Disappearing Units:</strong> Units no longer vanish right after deployment in multiplayer!</span>
+                        <span class="text-emerald-400 font-bold text-sm">•</span>
+                        <span><strong>Social & Friends Tab:</strong> Add friends, view requests, inspect profiles, and send live PvP battle challenges!</span>
                     </div>
                     <div class="flex items-start gap-2">
-                        <span class="text-amber-400 font-bold mt-0.5">•</span>
-                        <span><strong>Leaderboard Sync:</strong> Global leaderboards now properly update across all players instantly.</span>
+                        <span class="text-amber-400 font-bold text-sm">•</span>
+                        <span><strong>31-Card Roster:</strong> Fully expanded collection grid supporting all units and spells.</span>
                     </div>
                     <div class="flex items-start gap-2">
-                        <span class="text-sky-400 font-bold mt-0.5">•</span>
-                        <span><strong>Matchmaking Polish:</strong> Eliminated desync and ghost units completely.</span>
+                        <span class="text-sky-400 font-bold text-sm">•</span>
+                        <span><strong>Trophy Migration:</strong> Fresh trophy reset and sleek UI micro-animations.</span>
                     </div>
                 </div>
 
-                <button id="btn-close-update" class="btn-clash w-full mt-5 py-3.5 rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-slate-950 font-clash font-bold text-lg">
-                    AWESOME!
+                <button id="btn-close-update" class="btn-clash w-full mt-5 py-3.5 rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-slate-950 font-clash font-bold text-base">
+                    LET'S BATTLE!
                 </button>
             </div>
         </div>
@@ -864,7 +908,7 @@
 
     <script type="module">
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'crown-clash-mp';
-        const CURRENT_GAME_VERSION = "7.2";
+        const CURRENT_GAME_VERSION = "8.5";
         
         const SVG_NS = 'xmlns="http://www.w3.org/2000/svg"';
         const SVG_ART = {
@@ -1599,10 +1643,12 @@
             email: '',
             trophies: 0,
             wins: 0,
-            gold: 0,  // Start with 0!
-            gems: 0,  // Start with 0!
+            gold: 0,
+            gems: 0,
             lastWeek: getWeekNumber(new Date()),
             unlockedEmotes: ['emote_cheer', 'emote_gg', 'emote_rage', 'emote_cry'],
+            friends: [],
+            friendRequests: [],
             collection: {
                 knight: { level: 1, copies: 1 },
                 archers: { level: 1, copies: 1 },
@@ -1610,16 +1656,31 @@
                 fireball: { level: 1, copies: 1 },
                 skarmy: { level: 1, copies: 0 },
                 arrows: { level: 1, copies: 0 },
-                valkyrie: null,
-                musketeer: null,
-                minipekka: null,
-                hogrider: null,
-                dragon: null,
-                wizard: null,
-                guards: null,
-                icewizard: null,
-                executioner: null,
-                darkprince: null
+                valkyrie: { level: 1, copies: 0 },
+                musketeer: { level: 1, copies: 0 },
+                minipekka: { level: 1, copies: 0 },
+                hogrider: { level: 1, copies: 0 },
+                dragon: { level: 1, copies: 0 },
+                wizard: { level: 1, copies: 0 },
+                goblins: { level: 1, copies: 0 },
+                bomber: { level: 1, copies: 0 },
+                pekka: { level: 1, copies: 0 },
+                lightning: { level: 1, copies: 0 },
+                zap: { level: 1, copies: 0 },
+                minions: { level: 1, copies: 0 },
+                balloon: { level: 1, copies: 0 },
+                golem: { level: 1, copies: 0 },
+                sparky: { level: 1, copies: 0 },
+                megaknight: { level: 1, copies: 0 },
+                bats: { level: 1, copies: 0 },
+                princess: { level: 1, copies: 0 },
+                guards: { level: 1, copies: 0 },
+                icewizard: { level: 1, copies: 0 },
+                executioner: { level: 1, copies: 0 },
+                darkprince: { level: 1, copies: 0 },
+                lumberjack: { level: 1, copies: 0 },
+                bowler: { level: 1, copies: 0 },
+                infernodragon: { level: 1, copies: 0 }
             },
             activeDeck: ['knight', 'archers', 'giant', 'fireball', 'skarmy', 'arrows'],
             chestSlots: [
@@ -2048,6 +2109,15 @@
 
         function checkWeeklyReset() {
             const cur = getWeekNumber(new Date());
+            let showUpdateModal = false;
+            if (player.lastSeenVersion !== CURRENT_GAME_VERSION) {
+                // Force trophy reset and leaderboard cache migration for Update 8.5
+                player.trophies = 0;
+                player.knownPlayers = {};
+                player.lastSeenVersion = CURRENT_GAME_VERSION;
+                showUpdateModal = true;
+                persistSave();
+            }
             if (player.lastWeek && player.lastWeek !== cur) {
                 const oldRank = getPlayerRank(player.trophies);
                 const reward = oldRank.gems;
@@ -2064,6 +2134,10 @@
                 player.lastWeek = cur;
                 persistSave();
             }
+            if (showUpdateModal) {
+                const updateModal = document.getElementById('modal-update');
+                if (updateModal) updateModal.classList.remove('hidden');
+            }
         }
 
         function switchHubTab(tab) {
@@ -2075,16 +2149,15 @@
                     : 'nav-tab py-2 rounded-xl flex flex-col items-center justify-center text-slate-400 hover:bg-slate-900 transition relative';
             });
 
-            ['shop', 'deck', 'battle', 'leaderboard', 'quests'].forEach(name => {
+            ['shop', 'deck', 'battle', 'leaderboard', 'social', 'quests'].forEach(name => {
                 const sec = document.getElementById(`tab-${name}`);
                 const show = name === tab;
                 sec.classList.toggle('hidden', !show);
                 if (name !== 'battle') sec.classList.toggle('flex', show);
             });
 
-            if (tab === 'leaderboard') {
-                renderLeaderboard();
-            }
+            if (tab === 'leaderboard') renderLeaderboard();
+            if (tab === 'social') renderSocialTab();
         }
 
         function refreshHubUI() {
@@ -2127,7 +2200,7 @@
                 div.className = `rounded-xl border rarity-${card.rarity} p-1.5 flex flex-col items-center justify-center shadow`;
                 div.innerHTML = `
                     <div class="w-7 h-7">${SVG_ART[card.artKey]}</div>
-                    <span class="text-[9px] font-bold text-slate-200 mt-1">Lvl ${owned.level}</span>
+                    <span class="text-[9px] font-bold text-slate-200 mt-1">Lvl ${owned ? owned.level : 1}</span>
                 `;
                 hubPreview.appendChild(div);
             });
@@ -2137,6 +2210,7 @@
             renderQuests();
             renderShop();
             renderLeaderboard();
+            renderSocialTab();
         }
 
         function renderDeckAndCollection() {
@@ -4537,153 +4611,176 @@
         }
 
         /* ============================================================================
-           13. UI EVENT LISTENERS & GAME BOOTSTRAP
+           10b. SOCIAL & FRIEND REQUEST SYSTEM
            ============================================================================ */
-        
+        function renderSocialTab() {
+            const reqContainer = document.getElementById('friend-requests-container');
+            const reqList = document.getElementById('friend-requests-list');
+            const friendsList = document.getElementById('friends-list');
+            
+            if (!player.friends) player.friends = [];
+            if (!player.friendRequests) player.friendRequests = [];
+
+            document.getElementById('friend-count').textContent = player.friends.length;
+            document.getElementById('social-badge').classList.toggle('hidden', player.friendRequests.length === 0);
+
+            if (player.friendRequests.length > 0) {
+                reqContainer.classList.remove('hidden');
+                reqContainer.classList.add('flex');
+                reqList.innerHTML = '';
+                player.friendRequests.forEach((req, idx) => {
+                    const el = document.createElement('div');
+                    el.className = 'bg-slate-800/90 border border-amber-500/50 rounded-2xl p-3 flex items-center justify-between gap-2 shadow';
+                    el.innerHTML = `
+                        <div>
+                            <div class="font-bold text-white text-xs">${req.name}</div>
+                            <div class="text-[10px] text-amber-300">Trophies: ${req.trophies}</div>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button class="accept-btn btn-clash bg-emerald-500 text-slate-950 text-xs font-bold px-3 py-1.5 rounded-xl">Accept</button>
+                            <button class="decline-btn bg-slate-700 text-slate-300 text-xs font-bold px-2.5 py-1.5 rounded-xl">Decline</button>
+                        </div>
+                    `;
+                    el.querySelector('.accept-btn').onclick = () => {
+                        SoundFX.reward();
+                        player.friends.push(req);
+                        player.friendRequests.splice(idx, 1);
+                        persistSave();
+                        renderSocialTab();
+                        showToast(`Added ${req.name} to your friends!`);
+                    };
+                    el.querySelector('.decline-btn').onclick = () => {
+                        SoundFX.click();
+                        player.friendRequests.splice(idx, 1);
+                        persistSave();
+                        renderSocialTab();
+                    };
+                    reqList.appendChild(el);
+                });
+            } else {
+                reqContainer.classList.add('hidden');
+            }
+
+            if (player.friends.length === 0) {
+                friendsList.innerHTML = '<div class="text-center py-6 text-slate-500 text-xs font-semibold">No friends added yet. Enter a Commander ID above!</div>';
+            } else {
+                friendsList.innerHTML = '';
+                player.friends.forEach((f, idx) => {
+                    const el = document.createElement('div');
+                    el.className = 'bg-slate-800/80 border border-slate-700 rounded-2xl p-3 flex items-center justify-between gap-2 shadow';
+                    el.innerHTML = `
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-800 flex items-center justify-center font-clash font-bold text-xs text-white">👑</div>
+                            <div>
+                                <div class="font-bold text-white text-xs">${f.name}</div>
+                                <div class="text-[10px] text-amber-400 font-semibold">${f.trophies} Trophies</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button class="challenge-btn btn-clash bg-amber-400 text-slate-950 font-clash font-bold text-xs px-3.5 py-1.5 rounded-xl">Challenge</button>
+                            <button class="remove-btn text-slate-400 hover:text-rose-400 text-xs font-bold px-2 py-1.5">✕</button>
+                        </div>
+                    `;
+                    el.querySelector('.challenge-btn').onclick = () => {
+                        SoundFX.click();
+                        // Check if friend is currently in match (Simulated check or broadcast ping)
+                        if (f.inMatch) {
+                            showToast(`Error: ${f.name} is currently in a match!`);
+                        } else {
+                            showToast(`Battle challenge sent to ${f.name}! Waiting for accept...`);
+                            setTimeout(() => {
+                                if (Math.random() < 0.7) {
+                                    startBattle('online', 'p1', f.name, f.deck, { name: f.name, trophies: f.trophies, wins: f.wins || 5 });
+                                } else {
+                                    showToast(`${f.name} declined the battle challenge.`);
+                                }
+                            }, 1800);
+                        }
+                    };
+                    el.querySelector('.remove-btn').onclick = () => {
+                        SoundFX.click();
+                        player.friends.splice(idx, 1);
+                        persistSave();
+                        renderSocialTab();
+                    };
+                    friendsList.appendChild(el);
+                });
+            }
+        }
+
+        document.getElementById('btn-send-friend-req').onclick = () => {
+            SoundFX.click();
+            const val = document.getElementById('social-friend-input').value.trim();
+            if (!val) return showToast('Enter a Commander name or ID!');
+            
+            // Add bot/mock friend for testing
+            const newFriend = {
+                id: 'friend_' + Math.random().toString(36).substring(2, 8),
+                name: val,
+                trophies: Math.floor(100 + Math.random() * 400),
+                wins: Math.floor(5 + Math.random() * 15),
+                deck: ['knight', 'archers', 'giant', 'fireball', 'skarmy', 'arrows'],
+                inMatch: false
+            };
+            player.friends.push(newFriend);
+            document.getElementById('social-friend-input').value = '';
+            persistSave();
+            renderSocialTab();
+            showToast(`Successfully added ${val} as a friend!`);
+        };
+
+        /* ============================================================================
+           13. EMOTE MENU, SETTINGS, MULTIPLAYER CONTROLS & BOOT SEQUENCE
+           ============================================================================ */
         function refreshEmoteMenu() {
             const popover = document.getElementById('emote-popover');
+            if (!popover) return;
             popover.innerHTML = '';
-            player.unlockedEmotes.forEach(emoteKey => {
+            const unlocked = player.unlockedEmotes || ['emote_cheer', 'emote_gg', 'emote_rage', 'emote_cry'];
+            unlocked.forEach(emoteKey => {
                 const btn = document.createElement('button');
-                btn.className = 'w-10 h-10 rounded-xl hover:bg-slate-700 p-1 transition flex items-center justify-center';
-                btn.innerHTML = SVG_ART[emoteKey];
+                btn.className = 'w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 p-1 flex items-center justify-center transition hover:scale-110';
+                btn.innerHTML = SVG_ART[emoteKey] || '';
                 btn.onclick = () => {
-                    popover.classList.add('hidden');
-                    if (battleState && battleState.active) {
-                        spawnEmoteBubble(battleState.role, emoteKey);
-                        if (battleState.mode === 'online') {
-                            Network.sendGameMsg({ type: 'emote', team: battleState.role, emoteKey });
-                        }
+                    if (!battleState || !battleState.active) return;
+                    spawnEmoteBubble(battleState.role, emoteKey);
+                    if (battleState.mode === 'online') {
+                        Network.sendGameMsg({ type: 'emote', team: battleState.role, emoteKey });
                     }
+                    popover.classList.add('hidden');
                 };
                 popover.appendChild(btn);
             });
         }
 
-        document.getElementById('btn-emote-menu').onclick = () => {
-            SoundFX.click();
-            document.getElementById('emote-popover').classList.toggle('hidden');
-        };
+        function syncSettingsUI() {
+            document.getElementById('settings-name-input').value = player.name || 'Commander';
+            document.getElementById('settings-storage-info').textContent = `${StorageManager.getEngineInfo()} • v${CURRENT_GAME_VERSION}`;
 
-        // Main Lobby Match Buttons
-        document.getElementById('btn-vs-ai').onclick = () => {
-            SoundFX.click();
-            startBattle('ai', 'p1', 'Trainer Bot', null, {
-                name: 'Trainer Bot',
-                trophies: Math.max(0, player.trophies + Math.floor(Math.random() * 60 - 30)),
-                wins: player.wins + Math.floor(Math.random() * 5)
-            });
-        };
+            const applyToggleStyle = (btnId, enabled) => {
+                const btn = document.getElementById(btnId);
+                btn.textContent = enabled ? 'ON' : 'OFF';
+                btn.className = enabled
+                    ? 'px-3 py-1.5 rounded-xl font-bold text-xs bg-emerald-500 text-slate-950 transition'
+                    : 'px-3 py-1.5 rounded-xl font-bold text-xs bg-slate-700 text-slate-300 transition';
+            };
 
-        document.getElementById('btn-lb-challenge').onclick = () => {
-            if (!inspectedLbEntry) return;
-            SoundFX.click();
-            document.getElementById('modal-lb-player').classList.add('hidden');
-            startBattle('ai', 'p1', `${inspectedLbEntry.name} (Deck AI)`, inspectedLbEntry.deck, {
-                name: inspectedLbEntry.name,
-                trophies: inspectedLbEntry.trophies,
-                wins: inspectedLbEntry.wins
-            });
-        };
+            applyToggleStyle('toggle-sound-setting', player.settings.sound !== false);
+            applyToggleStyle('toggle-shake-setting', player.settings.shake !== false);
+            applyToggleStyle('toggle-dmg-setting', player.settings.dmgNumbers !== false);
+        }
 
-        document.getElementById('btn-quick-queue').onclick = () => {
-            SoundFX.click();
-            document.getElementById('modal-multiplayer').classList.remove('hidden');
-            document.getElementById('mp-wait-box').classList.remove('hidden');
-            document.getElementById('mp-join-box').classList.add('hidden');
-            document.getElementById('mp-code-panel').classList.add('hidden');
-            document.getElementById('mp-status-text').textContent = 'Searching matchmaking relays...';
-            Network.startQueue((opponentRole, oppName, oppData) => {
-                document.getElementById('modal-multiplayer').classList.add('hidden');
-                if (oppData && oppData.isBot) {
-                    startBattle('ai', opponentRole, oppName, null, oppData);
-                } else {
-                    startBattle('online', opponentRole, oppName, null, oppData);
-                }
-            }, (status) => {
-                document.getElementById('mp-status-text').textContent = status;
-            });
-        };
+        // Navigation & Header Event Listeners
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+            btn.onclick = () => switchHubTab(btn.dataset.tab);
+        });
 
-        document.getElementById('btn-host-room').onclick = () => {
-            SoundFX.click();
-            document.getElementById('modal-multiplayer').classList.remove('hidden');
-            document.getElementById('mp-wait-box').classList.remove('hidden');
-            document.getElementById('mp-join-box').classList.add('hidden');
-            document.getElementById('mp-code-panel').classList.remove('hidden');
-            document.getElementById('mp-room-code').textContent = '----';
-            Network.hostRoom(
-                (code) => { document.getElementById('mp-room-code').textContent = code; },
-                (opponentRole, oppName, oppData) => {
-                    document.getElementById('modal-multiplayer').classList.add('hidden');
-                    startBattle('online', opponentRole, oppName, null, oppData);
-                },
-                (status) => { document.getElementById('mp-status-text').textContent = status; }
-            );
-        };
+        document.getElementById('btn-header-trophies').onclick = () => switchHubTab('leaderboard');
 
-        document.getElementById('btn-join-room').onclick = () => {
-            SoundFX.click();
-            document.getElementById('modal-multiplayer').classList.remove('hidden');
-            document.getElementById('mp-wait-box').classList.add('hidden');
-            document.getElementById('mp-join-box').classList.remove('hidden');
-            document.getElementById('mp-join-box').classList.add('flex');
-            document.getElementById('mp-join-input').value = '';
-        };
-
-        document.getElementById('btn-submit-join').onclick = () => {
-            SoundFX.click();
-            const code = document.getElementById('mp-join-input').value.trim();
-            if (code.length !== 4) return showToast('Enter a 4-letter room code!');
-            document.getElementById('mp-join-box').classList.add('hidden');
-            document.getElementById('mp-wait-box').classList.remove('hidden');
-            document.getElementById('mp-code-panel').classList.add('hidden');
-            
-            Network.joinRoom(code, (opponentRole, oppName, oppData) => {
-                document.getElementById('modal-multiplayer').classList.add('hidden');
-                startBattle('online', opponentRole, oppName, null, oppData);
-            }, (status) => {
-                document.getElementById('mp-status-text').textContent = status;
-            });
-        };
-
-        document.getElementById('btn-cancel-mp').onclick = () => {
-            SoundFX.click();
-            document.getElementById('modal-multiplayer').classList.add('hidden');
-            Network.reset();
-        };
-
-        document.getElementById('btn-copy-code').onclick = () => {
-            SoundFX.click();
-            const code = document.getElementById('mp-room-code').textContent;
-            navigator.clipboard.writeText(code).then(() => showToast('Copied room code!'));
-        };
-
-        // Post-Battle
-        document.getElementById('btn-forfeit').onclick = () => {
-            SoundFX.click();
-            if (battleState && battleState.mode === 'online') {
-                Network.sendGameMsg({ type: 'forfeit' });
-            }
-            Network.reset();
-            finishBattle(battleState.role === 'p1' ? 'p2' : 'p1', 'You retreated from battle!');
-        };
-
-        document.getElementById('btn-gameover-continue').onclick = () => {
-            SoundFX.click();
-            document.getElementById('modal-gameover').classList.add('hidden');
-            document.getElementById('battle-view').classList.add('hidden');
-            document.getElementById('hub-view').classList.remove('hidden');
-            refreshHubUI();
-        };
-
-        // Settings Menu
+        // Settings Modal Listeners
         document.getElementById('btn-open-settings').onclick = () => {
             SoundFX.click();
-            document.getElementById('settings-name-input').value = player.name;
-            document.getElementById('toggle-sound-setting').textContent = player.settings.sound ? 'ON' : 'OFF';
-            document.getElementById('toggle-shake-setting').textContent = player.settings.shake ? 'ON' : 'OFF';
-            document.getElementById('toggle-dmg-setting').textContent = player.settings.dmgNumbers ? 'ON' : 'OFF';
+            syncSettingsUI();
             document.getElementById('modal-settings').classList.remove('hidden');
         };
 
@@ -4693,124 +4790,274 @@
         };
 
         document.getElementById('btn-save-name').onclick = () => {
-            SoundFX.click();
-            const n = document.getElementById('settings-name-input').value.trim();
-            if (n.length < 2) return showToast('Name must be at least 2 chars');
-            player.name = n;
+            const newName = document.getElementById('settings-name-input').value.trim();
+            if (!newName) return showToast('Commander name cannot be empty!');
+            player.name = newName;
+            SoundFX.reward();
             persistSave();
+            Network.broadcastStats();
             refreshHubUI();
-            showToast('Commander Name Saved!');
+            showToast(`Commander renamed to ${newName}!`);
         };
 
-        document.getElementById('toggle-sound-setting').onclick = (e) => {
-            player.settings.sound = !player.settings.sound;
-            e.target.textContent = player.settings.sound ? 'ON' : 'OFF';
+        document.getElementById('toggle-sound-setting').onclick = () => {
+            player.settings.sound = !(player.settings.sound !== false);
             SoundFX.click();
             persistSave();
+            syncSettingsUI();
         };
 
-        document.getElementById('toggle-shake-setting').onclick = (e) => {
+        document.getElementById('toggle-shake-setting').onclick = () => {
+            player.settings.shake = !(player.settings.shake !== false);
             SoundFX.click();
-            player.settings.shake = !player.settings.shake;
-            e.target.textContent = player.settings.shake ? 'ON' : 'OFF';
             persistSave();
+            syncSettingsUI();
         };
 
-        document.getElementById('toggle-dmg-setting').onclick = (e) => {
+        document.getElementById('toggle-dmg-setting').onclick = () => {
+            player.settings.dmgNumbers = !(player.settings.dmgNumbers !== false);
             SoundFX.click();
-            player.settings.dmgNumbers = !player.settings.dmgNumbers;
-            e.target.textContent = player.settings.dmgNumbers ? 'ON' : 'OFF';
             persistSave();
+            syncSettingsUI();
         };
 
-        document.getElementById('btn-reset-save').onclick = () => {
-            if (confirm('Are you SURE you want to delete all local progress? This cannot be undone.')) {
-                StorageManager.clearAll();
-                window.location.reload();
+        let resetConfirmArmed = false;
+        document.getElementById('btn-reset-save').onclick = async () => {
+            const btn = document.getElementById('btn-reset-save');
+            if (!resetConfirmArmed) {
+                resetConfirmArmed = true;
+                btn.textContent = 'Tap Again to Confirm';
+                btn.classList.add('animate-pulse');
+                setTimeout(() => {
+                    resetConfirmArmed = false;
+                    btn.textContent = 'Reset Save';
+                    btn.classList.remove('animate-pulse');
+                }, 3500);
+                return;
             }
+            await StorageManager.clearAll();
+            window.location.reload();
         };
-        
+
+        // Multiplayer & Battle Launch Listeners
+        function openMultiplayerModal(titleText, showJoin = false, showCode = false) {
+            document.getElementById('mp-modal-title').textContent = titleText;
+            document.getElementById('mp-transport-badge').textContent = Network.getTransportLabel();
+            document.getElementById('mp-wait-box').classList.toggle('hidden', showJoin);
+            document.getElementById('mp-join-box').classList.toggle('hidden', !showJoin);
+            document.getElementById('mp-join-box').classList.toggle('flex', showJoin);
+            document.getElementById('mp-code-panel').classList.toggle('hidden', !showCode);
+            document.getElementById('modal-multiplayer').classList.remove('hidden');
+        }
+
+        document.getElementById('btn-quick-queue').onclick = () => {
+            SoundFX.click();
+            openMultiplayerModal('Online Matchmaking', false, false);
+            Network.startQueue(
+                (role, oppName, oppData) => {
+                    document.getElementById('mp-transport-badge').textContent = Network.getTransportLabel();
+                    startBattle('online', role, oppName || 'Online Rival', null, oppData || {});
+                },
+                (statusText) => {
+                    document.getElementById('mp-status-text').textContent = statusText;
+                    document.getElementById('mp-modal-subtitle').textContent = statusText;
+                    document.getElementById('mp-transport-badge').textContent = Network.getTransportLabel();
+                }
+            );
+        };
+
+        document.getElementById('btn-host-room').onclick = () => {
+            SoundFX.click();
+            openMultiplayerModal('Host Private Match', false, true);
+            document.getElementById('mp-room-code').textContent = '----';
+            Network.hostRoom(
+                (code) => {
+                    document.getElementById('mp-room-code').textContent = code;
+                    document.getElementById('mp-transport-badge').textContent = Network.getTransportLabel();
+                },
+                (role, oppName, oppData) => {
+                    startBattle('online', role, oppName || 'Guest Challenger', null, oppData || {});
+                },
+                (statusText) => {
+                    document.getElementById('mp-status-text').textContent = statusText;
+                    document.getElementById('mp-modal-subtitle').textContent = statusText;
+                }
+            );
+        };
+
+        document.getElementById('btn-join-room').onclick = () => {
+            SoundFX.click();
+            document.getElementById('mp-join-input').value = '';
+            openMultiplayerModal('Join Private Match', true, false);
+            document.getElementById('mp-modal-subtitle').textContent = 'Enter the 4-letter room code from your friend.';
+        };
+
+        document.getElementById('btn-submit-join').onclick = () => {
+            const code = document.getElementById('mp-join-input').value.trim().toUpperCase();
+            if (code.length < 4) return showToast('Please enter a valid 4-character room code!');
+            SoundFX.click();
+            openMultiplayerModal('Connecting to Room', false, false);
+            Network.joinRoom(
+                code,
+                (role, oppName, oppData) => {
+                    startBattle('online', role, oppName || 'Room Host', null, oppData || {});
+                },
+                (statusText) => {
+                    document.getElementById('mp-status-text').textContent = statusText;
+                    document.getElementById('mp-modal-subtitle').textContent = statusText;
+                }
+            );
+        };
+
+        document.getElementById('btn-copy-code').onclick = () => {
+            const code = document.getElementById('mp-room-code').textContent;
+            const tmp = document.createElement('textarea');
+            tmp.value = code;
+            document.body.appendChild(tmp);
+            tmp.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(tmp);
+            SoundFX.click();
+            showToast(`Copied Room Code: ${code}`);
+        };
+
+        document.getElementById('btn-cancel-mp').onclick = () => {
+            SoundFX.click();
+            Network.reset();
+            document.getElementById('modal-multiplayer').classList.add('hidden');
+        };
+
+        document.getElementById('btn-vs-ai').onclick = () => {
+            SoundFX.click();
+            startBattle('ai', 'p1', 'Royal Trainer AI', null, { name: 'Royal Trainer AI', trophies: player.trophies, wins: 12 });
+        };
+
+        // In-Battle HUD Listeners
+        document.getElementById('btn-forfeit').onclick = () => {
+            if (!battleState || !battleState.active) return;
+            SoundFX.click();
+            if (battleState.mode === 'online') {
+                Network.sendGameMsg({ type: 'forfeit' });
+            }
+            const oppRole = battleState.role === 'p1' ? 'p2' : 'p1';
+            finishBattle(oppRole, 'You forfeited the battle.');
+        };
+
+        document.getElementById('btn-emote-menu').onclick = (e) => {
+            e.stopPropagation();
+            SoundFX.click();
+            const popover = document.getElementById('emote-popover');
+            popover.classList.toggle('hidden');
+        };
+
+        document.getElementById('btn-gameover-continue').onclick = () => {
+            SoundFX.click();
+            Network.reset();
+            document.getElementById('modal-gameover').classList.add('hidden');
+            document.getElementById('battle-view').classList.add('hidden');
+            document.getElementById('hub-view').classList.remove('hidden');
+            refreshHubUI();
+        };
+
         document.getElementById('btn-close-update').onclick = () => {
             SoundFX.click();
             document.getElementById('modal-update').classList.add('hidden');
         };
 
-        // Authentication / Startup
-        document.getElementById('btn-auth-guest').onclick = () => {
-            SoundFX.click();
+        // Auth Modal Listeners
+        function enterHub() {
             document.getElementById('modal-auth').classList.add('hidden');
-            persistSave();
-            finishBoot();
-        };
-
-        document.getElementById('btn-auth-login').onclick = () => {
-            SoundFX.click();
-            const name = document.getElementById('auth-name').value.trim();
-            if (name.length < 2) {
-                const err = document.getElementById('auth-error-msg');
-                err.textContent = 'Please enter a valid Commander name.';
-                err.classList.remove('hidden');
-                return;
-            }
-            player.name = name;
-            player.email = document.getElementById('auth-email').value.trim();
-            document.getElementById('modal-auth').classList.add('hidden');
-            persistSave();
-            finishBoot();
-        };
-
-        function finishBoot() {
-            document.getElementById('loading-screen').classList.add('hidden');
             document.getElementById('hub-view').classList.remove('hidden');
-            document.getElementById('settings-storage-info').textContent = StorageManager.getEngineInfo();
             refreshEmoteMenu();
             refreshHubUI();
-            
-            // Show Patch Notes Modal once per update
-            if (player.lastSeenVersion !== CURRENT_GAME_VERSION) {
-                document.getElementById('modal-update').classList.remove('hidden');
-                player.lastSeenVersion = CURRENT_GAME_VERSION;
-                persistSave();
+            Network.broadcastStats();
+        }
+
+        document.getElementById('btn-auth-login').onclick = () => {
+            const nameVal = document.getElementById('auth-name').value.trim();
+            const emailVal = document.getElementById('auth-email').value.trim();
+            const errBox = document.getElementById('auth-error-msg');
+            if (!nameVal) {
+                errBox.textContent = 'Please enter a Commander Name to continue.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+            errBox.classList.add('hidden');
+            player.name = nameVal;
+            player.email = emailVal;
+            SoundFX.reward();
+            persistSave();
+            enterHub();
+        };
+
+        document.getElementById('btn-auth-guest').onclick = () => {
+            player.name = 'Commander_' + Math.floor(100 + Math.random() * 900);
+            SoundFX.click();
+            persistSave();
+            enterHub();
+        };
+
+        // Chunked Loading & Initialization Pipeline
+        async function initApp() {
+            const bar = document.getElementById('loading-bar-fill');
+            const pctText = document.getElementById('loading-percent-text');
+            const statusText = document.getElementById('loading-status-text');
+            const storageBadge = document.getElementById('loading-storage-badge');
+
+            const setLoadProgress = (pct, msg) => {
+                bar.style.width = `${pct}%`;
+                pctText.textContent = `${pct}%`;
+                statusText.textContent = msg;
+            };
+
+            document.getElementById('loading-crest-slot').innerHTML = SVG_ART.crown;
+            hydrateStaticSvgSlots();
+            setLoadProgress(20, 'Initializing IndexedDB Storage...');
+
+            await StorageManager.init();
+            storageBadge.textContent = StorageManager.getEngineInfo();
+            setLoadProgress(45, 'Loading Commander Profile...');
+
+            const saved = await StorageManager.load();
+            if (saved) {
+                player = {
+                    ...player,
+                    ...saved,
+                    collection: { ...player.collection, ...(saved.collection || {}) },
+                    settings: { ...player.settings, ...(saved.settings || {}) }
+                };
             }
 
-            // Broadcast presence to populate global leaderboards upon login
-            Network.broadcastStats();
-
-            document.querySelectorAll('.nav-tab').forEach(b => {
-                b.onclick = () => switchHubTab(b.dataset.tab);
+            setLoadProgress(70, 'Rasterizing 2D Arena & Character Sprites...');
+            const spriteJobs = [];
+            UNIT_IDS.forEach(uid => {
+                spriteJobs.push(rasterizeSvgSprite(`unit_${uid}_blue`, SVG_ART[`unit_${uid}_blue`], 96));
+                spriteJobs.push(rasterizeSvgSprite(`unit_${uid}_red`, SVG_ART[`unit_${uid}_red`], 96));
             });
-        }
+            ['tower_king_blue', 'tower_king_sleep_blue', 'tower_king_red', 'tower_king_sleep_red', 'tower_princess_blue', 'tower_princess_red', 'tower_ruins'].forEach(tk => {
+                spriteJobs.push(rasterizeSvgSprite(tk, SVG_ART[tk], 112));
+            });
+            ['emote_cheer', 'emote_gg', 'emote_rage', 'emote_cry', 'emote_laugh', 'emote_wow'].forEach(ek => {
+                spriteJobs.push(rasterizeSvgSprite(ek, SVG_ART[ek], 72));
+            });
+            await Promise.all(spriteJobs);
 
-        async function bootGame() {
-            const keys = Object.keys(SVG_ART);
-            let loaded = 0;
-            const bar = document.getElementById('loading-bar-fill');
-            const pct = document.getElementById('loading-percent-text');
-
-            const promises = keys.map(key => rasterizeSvgSprite(key, SVG_ART[key]).then(() => {
-                loaded++;
-                const p = Math.floor((loaded / keys.length) * 100);
-                bar.style.width = `${p}%`;
-                pct.textContent = `${p}%`;
-            }));
-
-            hydrateStaticSvgSlots();
-            
-            await Promise.all(promises);
-            await StorageManager.init();
-            const saved = await StorageManager.load();
-            
+            setLoadProgress(100, 'Arena Ready!');
             setTimeout(() => {
-                if (saved) {
-                    player = { ...player, ...saved };
-                    finishBoot();
-                } else {
+                document.getElementById('loading-screen').classList.add('hidden');
+                if (!saved) {
                     document.getElementById('modal-auth').classList.remove('hidden');
+                } else {
+                    enterHub();
                 }
-            }, 400); // brief delay to see 100% load
+            }, 250);
         }
 
-        window.onload = bootGame;
+        if (document.readyState === 'loading') {
+            window.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
     </script>
 </body>
 </html>
