@@ -1454,7 +1454,7 @@
             sparky: {
                 id: 'sparky', name: 'Sparky', cost: 6, rarity: 'epic', artKey: 'card_sparky', unitKey: 'sparky',
                 type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 1,
-                hp: 1200, dmg: 1100, hitSpeed: 4.0, speed: 30, range: 135, radius: 22, mass: 4.0, splash: 45,
+                hp: 950, dmg: 900, hitSpeed: 4.5, speed: 30, range: 135, radius: 22, mass: 3.5, splash: 45,
                 color: '#facc15', desc: 'Charges up slowly then unleashes an absolutely devastating blast of area damage.'
             },
             megaknight: {
@@ -1802,8 +1802,9 @@
 
         document.getElementById('btn-lb-refresh').onclick = () => {
             SoundFX.click();
+            Network.broadcastStats(); // Broadcast our stats globally
             renderLeaderboard();
-            showToast('Leaderboard synced locally!');
+            showToast('Leaderboard synced globally!');
         };
 
         /* ============================================================================
@@ -2618,6 +2619,7 @@
             let queueInterval = null;
             const seenNonces = new Set();
             const MM_TOPIC = 'crwnclsh/v7/mm';
+            const LB_TOPIC = 'crwnclsh/v7/global_lb';
             let myRoomTopic = '';
 
             function getTransportLabel() {
@@ -2641,6 +2643,7 @@
                     
                     client.on('connect', () => {
                         client.subscribe(MM_TOPIC);
+                        client.subscribe(LB_TOPIC);
                         onConn();
                     });
 
@@ -2661,6 +2664,22 @@
                             if (msg.nonce && seenNonces.has(msg.nonce)) return;
                             if (msg.nonce) seenNonces.add(msg.nonce);
                             if (msg.sender === player.peerId) return;
+
+                            // Global Leaderboard Broadcast Handling
+                            if (topic === LB_TOPIC) {
+                                if (msg.id && msg.id !== player.peerId) {
+                                    if (!player.knownPlayers) player.knownPlayers = {};
+                                    player.knownPlayers[msg.id] = {
+                                        id: msg.id, name: msg.name, trophies: msg.trophies, wins: msg.wins, deck: msg.deck || []
+                                    };
+                                    persistSave();
+                                    const lbTab = document.getElementById('tab-leaderboard');
+                                    if (lbTab && !lbTab.classList.contains('hidden')) {
+                                        renderLeaderboard();
+                                    }
+                                }
+                                return;
+                            }
 
                             if (topic === MM_TOPIC && mode === 'queue') {
                                 if (msg.type === 'seeking' && player.peerId < msg.sender) {
@@ -2713,6 +2732,14 @@
             return {
                 getTransportLabel,
                 isCanvasLocalMode() { return false; },
+                broadcastStats() {
+                    const statsPayload = JSON.stringify({ id: player.peerId, name: player.name, trophies: player.trophies, wins: player.wins, deck: player.activeDeck });
+                    if (client && client.connected) {
+                        client.publish(LB_TOPIC, statsPayload);
+                    } else {
+                        connectMQTT(() => client.publish(LB_TOPIC, statsPayload));
+                    }
+                },
                 sendGameMsg(msg) {
                     if (client && client.connected && myRoomTopic) {
                         msg.sender = player.peerId;
@@ -2911,7 +2938,7 @@
                 role,
                 opponentName,
                 arenaTheme,
-                timeLeft: 120,
+                timeLeft: 180, // Extended match time to 3 minutes
                 overtime: false,
                 doubleElixirAnnounced: false,
                 lastFrame: performance.now(),
@@ -2964,6 +2991,8 @@
                         spawnEmoteBubble(msg.team, msg.emoteKey);
                     } else if (msg.type === 'forfeit') {
                         finishBattle(battleState.role, 'Opponent left the arena!');
+                    } else if (msg.type === 'game_over') {
+                        finishBattle(msg.winnerRole, msg.reason, true);
                     } else if (msg.type === 'sync') {
                         if (Array.isArray(msg.recentDeploys)) {
                             msg.recentDeploys.forEach(dep => executeDeployEvent(dep));
@@ -2984,6 +3013,17 @@
                             
                             // Authoritative Host Positional & Health Interpolation prevents ghosts & desync
                             if (msg.units) {
+                                const hostUnitIds = new Set(msg.units.map(u => u.id));
+                                
+                                // Ghost Fix: Strictly cull any local unit that the Host declares dead
+                                battleState.units = battleState.units.filter(u => {
+                                    if (!hostUnitIds.has(u.id)) {
+                                        battleState.effects.push({ kind: 'ghost', x: u.x, y: u.y, r: 10, maxR: 10, alpha: 1.0, color: u.team === battleState.role ? '#93c5fd' : '#fca5a5' });
+                                        return false;
+                                    }
+                                    return true;
+                                });
+
                                 msg.units.forEach(su => {
                                     const localU = battleState.units.find(u => u.id === su.id);
                                     if (localU) {
@@ -3943,6 +3983,10 @@
             document.getElementById('my-crowns').textContent = myCrowns;
             document.getElementById('enemy-crowns').textContent = enemyCrowns;
 
+            // Host Authoritative End-Game & Overtime:
+            // Guest strictly waits for the Host to declare the match is over!
+            if (battleState.mode === 'online' && battleState.role === 'p2') return;
+
             if (p1Crowns === 3 && p2Crowns < 3) finishBattle('p1', 'Enemy King Tower Destroyed!');
             else if (p2Crowns === 3 && p1Crowns < 3) finishBattle('p2', 'Your King Tower Destroyed!');
             else if (p1Crowns === 3 && p2Crowns === 3) finishBattle('draw', 'Mutual Destruction!');
@@ -4368,8 +4412,14 @@
             ctx.restore();
         }
 
-        function finishBattle(winnerRole, reason) {
+        function finishBattle(winnerRole, reason, fromNetwork = false) {
             if (!battleState || !battleState.active) return;
+            
+            // Broadcast the official end of the match to the guest
+            if (battleState.mode === 'online' && battleState.role === 'p1' && !fromNetwork) {
+                Network.sendGameMsg({ type: 'game_over', winnerRole, reason });
+            }
+
             battleState.active = false;
             
             const isWin = winnerRole === battleState.role;
@@ -4651,6 +4701,9 @@
             document.getElementById('settings-storage-info').textContent = StorageManager.getEngineInfo();
             refreshEmoteMenu();
             refreshHubUI();
+            
+            // Broadcast presence to populate global leaderboards upon login
+            Network.broadcastStats();
 
             document.querySelectorAll('.nav-tab').forEach(b => {
                 b.onclick = () => switchHubTab(b.dataset.tab);
