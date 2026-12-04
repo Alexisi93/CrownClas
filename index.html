@@ -2739,6 +2739,14 @@
             return {
                 getTransportLabel,
                 isCanvasLocalMode() { return false; }, // Always show full UI
+                sendGameMsg(msg) {
+                    if (conn && conn.open) {
+                        conn.send(msg);
+                    }
+                },
+                setGameListener(cb) {
+                    onGameMsgCb = cb;
+                },
                 startQueue(onMatchReady, onStatus) {
                     mode = 'queue';
                     matchLaunched = false;
