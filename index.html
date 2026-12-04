@@ -591,10 +591,10 @@
             <div id="battle-hud" class="flex-none bg-slate-900 border-t-2 border-slate-800 px-2.5 pt-2 pb-2.5 flex flex-col gap-2">
                 <div class="flex items-center gap-2 relative">
                     <div id="elixir-orb" class="w-7 h-7 rounded-full bg-gradient-to-br from-fuchsia-400 to-purple-700 border-2 border-fuchsia-200 flex items-center justify-center font-clash font-bold text-xs shadow flex-none transition-transform">
-                        <span id="elixir-count">5</span>
+                        <span id="elixir-count">0</span>
                     </div>
                     <div class="flex-1 h-4 bg-slate-950 rounded-full border border-slate-700 overflow-hidden relative p-0.5">
-                        <div id="elixir-fill" class="h-full rounded-full bg-gradient-to-r from-fuchsia-600 via-pink-500 to-fuchsia-400 transition-all duration-75" style="width: 50%;"></div>
+                        <div id="elixir-fill" class="h-full rounded-full bg-gradient-to-r from-fuchsia-600 via-pink-500 to-fuchsia-400 transition-all duration-75" style="width: 0%;"></div>
                         <div class="absolute inset-0 grid grid-cols-10 pointer-events-none">
                             <div class="border-r border-slate-950/50"></div>
                             <div class="border-r border-slate-950/50"></div>
@@ -4515,6 +4515,97 @@
                 ctx.restore();
             });
             
+            // Draw Towers
+            battleState.towers.forEach(t => {
+                const pos = toLocalPos(t.x, t.y);
+                ctx.save();
+                ctx.translate(pos.x, pos.y);
+                
+                // Slow Crumble Animation
+                if (t.hp <= 0 && t.crumble > 0) {
+                    ctx.translate((Math.random()-0.5)*4, (Math.random()-0.5)*4);
+                    ctx.globalAlpha = t.crumble;
+                }
+                
+                const sz = t.radius * 2.8; 
+                let spriteKey = '';
+                
+                if (t.hp <= 0) {
+                    spriteKey = 'tower_ruins';
+                } else if (t.kind === 'king') {
+                    spriteKey = `tower_king_${t.awakened ? '' : 'sleep_'}${t.team === battleState.role ? 'blue' : 'red'}`;
+                } else {
+                    spriteKey = `tower_princess_${t.team === battleState.role ? 'blue' : 'red'}`;
+                }
+
+                // Hit flash
+                if (t.hitFlash > 0 && t.hp > 0) {
+                    ctx.filter = `brightness(${1 + t.hitFlash})`;
+                }
+
+                if (CANVAS_SPRITES[spriteKey]) {
+                    ctx.drawImage(CANVAS_SPRITES[spriteKey], -sz/2, -sz/2 - (t.kind==='king'?20:15), sz, sz);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, t.radius, 0, Math.PI*2);
+                    ctx.fillStyle = t.team === battleState.role ? '#3b82f6' : '#ef4444';
+                    ctx.fill();
+                }
+
+                ctx.filter = 'none';
+
+                // HP Bar
+                if (t.hp > 0 && t.hp < t.maxHp) {
+                    ctx.fillStyle = 'rgba(0,0,0,0.6)';
+                    ctx.fillRect(-20, -sz/2 - 25, 40, 6);
+                    ctx.fillStyle = t.team === battleState.role ? '#34d399' : '#f87171';
+                    ctx.fillRect(-19, -sz/2 - 24, 38 * (t.hp / t.maxHp), 4);
+                }
+                ctx.restore();
+            });
+
+            // Draw Units
+            battleState.units.forEach(u => {
+                const pos = toLocalPos(u.x, u.y);
+                ctx.save();
+                ctx.translate(pos.x, pos.y);
+                
+                // Flip horizontally if facing left
+                if (u.facingX < 0) ctx.scale(-1, 1);
+
+                const isAttacking = u.atkFlash > 0;
+                const bounce = (!u.flying && !isAttacking) ? Math.abs(Math.sin(u.animPhase)) * (u.speed * 0.08) : 0;
+                const jump = u.jumpHeight || 0;
+                const float = u.flying ? Math.sin(u.animPhase * 0.5) * 5 : 0;
+                
+                const sz = u.radius * 2.8;
+                const spriteKey = `unit_${u.unitKey}_${u.team === battleState.role ? 'blue' : 'red'}`;
+
+                ctx.translate(0, -bounce - jump - float);
+
+                if (u.hitFlash > 0) ctx.filter = `brightness(${1 + u.hitFlash})`;
+                if (isAttacking) ctx.translate(10, 0); // Lunge forward
+
+                if (CANVAS_SPRITES[spriteKey]) {
+                    ctx.drawImage(CANVAS_SPRITES[spriteKey], -sz/2, -sz/2 - 10, sz, sz);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, u.radius, 0, Math.PI*2);
+                    ctx.fillStyle = u.color || '#fff';
+                    ctx.fill();
+                }
+
+                ctx.restore();
+
+                // HP Bar (drawn without flip/bounce)
+                if (u.hp > 0 && u.hp < u.maxHp) {
+                    ctx.fillStyle = 'rgba(0,0,0,0.6)';
+                    ctx.fillRect(pos.x - 12, pos.y - u.radius - 18 - float, 24, 4);
+                    ctx.fillStyle = u.team === battleState.role ? '#34d399' : '#f87171';
+                    ctx.fillRect(pos.x - 11, pos.y - u.radius - 17 - float, 22 * (u.hp / u.maxHp), 2);
+                }
+            });
+
             battleState.effects.forEach(ef => {
                 const pos = toLocalPos(ef.x, ef.y);
                 if (ef.kind === 'ring' || ef.kind === 'explosion' || ef.kind === 'smoke') {
@@ -4588,6 +4679,21 @@
                     ctx.fillRect(-8, -1, 16, 2);
                     ctx.restore();
                 });
+            });
+
+            // Floating Texts (Damage Numbers)
+            battleState.floatingTexts.forEach(ft => {
+                const pos = toLocalPos(ft.x, ft.y);
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, ft.alpha);
+                ctx.fillStyle = ft.color || '#fff';
+                ctx.font = '900 16px "Fredoka", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.strokeStyle = 'rgba(0,0,0,0.8)';
+                ctx.lineWidth = 4;
+                ctx.strokeText(ft.text, pos.x, pos.y);
+                ctx.fillText(ft.text, pos.x, pos.y);
+                ctx.restore();
             });
 
             // Emotes
