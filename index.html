@@ -2715,17 +2715,23 @@
                             });
                             // Setup local PeerJS room
                             const peerId = 'crownclash-v6-room-' + code;
-                            peer = new Peer(peerId);
-                            peer.on('connection', (c) => setupConnection(c, 'p1', onMatchReadyCb));
+                            try {
+                                peer = new Peer(peerId);
+                                peer.on('connection', (c) => setupConnection(c, 'p1', onMatchReadyCb));
+                                peer.on('error', (err) => console.warn('Local P2P host error', err));
+                            } catch(e) {}
                         }
                     } else if (msg.type === 'pair' && msg.guestId === player.peerId) {
                         mode = 'pairing_guest';
                         clearInterval(queueInterval);
-                        peer = new Peer();
-                        peer.on('open', () => {
-                            const c = peer.connect('crownclash-v6-room-' + msg.code);
-                            setupConnection(c, 'p2', onMatchReadyCb);
-                        });
+                        try {
+                            peer = new Peer();
+                            peer.on('open', () => {
+                                const c = peer.connect('crownclash-v6-room-' + msg.code);
+                                setupConnection(c, 'p2', onMatchReadyCb);
+                            });
+                            peer.on('error', (err) => console.warn('Local P2P join error', err));
+                        } catch(e) {}
                     }
                 }
             }
@@ -2762,30 +2768,34 @@
                     roomCode = code;
                     
                     const peerId = 'crownclash-v6-room-' + code;
-                    peer = new Peer(peerId);
-                    
-                    peer.on('open', () => {
-                        onCodeCreated(code);
-                        onStatus('Room live! Waiting for player to enter code...');
-                    });
-                    
-                    peer.on('connection', (c) => {
-                        setupConnection(c, 'p1', onMatchReadyCb);
-                    });
-                    
-                    peer.on('error', (err) => {
-                        onStatus('Connection Error: ' + err.type);
-                        if(err.type === 'peer-unavailable') {
-                            onStatus('Room not found or full.');
-                        }
-                    });
-                    
-                    peer.on('disconnected', () => {
-                        if (!matchLaunched && mode !== null) {
-                            peer.reconnect();
-                            onStatus('Connection lost. Reconnecting...');
-                        }
-                    });
+                    try {
+                        peer = new Peer(peerId);
+                        
+                        peer.on('open', () => {
+                            onCodeCreated(code);
+                            onStatus('Room live! Waiting for player to enter code...');
+                        });
+                        
+                        peer.on('connection', (c) => {
+                            setupConnection(c, 'p1', onMatchReadyCb);
+                        });
+                        
+                        peer.on('error', (err) => {
+                            onStatus('Connection Error: ' + err.type);
+                            if(err.type === 'peer-unavailable') {
+                                onStatus('Room not found or full.');
+                            }
+                        });
+                        
+                        peer.on('disconnected', () => {
+                            if (!matchLaunched && mode !== null) {
+                                peer.reconnect();
+                                onStatus('Connection lost. Reconnecting...');
+                            }
+                        });
+                    } catch (e) {
+                        onStatus('Failed to start PeerJS host.');
+                    }
                 },
                 joinRoom(code, onMatchReady, onStatus) {
                     mode = 'join';
@@ -2794,30 +2804,28 @@
                     onMatchReadyCb = onMatchReady;
                     onStatus('Joining room ' + roomCode + '...');
                     
-                    peer = new Peer();
-                    peer.on('open', () => {
-                        const c = peer.connect('crownclash-v6-room-' + roomCode);
-                        setupConnection(c, 'p2', onMatchReadyCb);
-                    });
-                    
-                    peer.on('error', (err) => {
-                        onStatus('Join Error: ' + err.type);
-                        if(err.type === 'peer-unavailable') {
-                            onStatus('Room not found! Check code.');
-                        }
-                    });
-                    
-                    peer.on('disconnected', () => {
-                        if (!matchLaunched && mode !== null) {
-                            peer.reconnect();
-                            onStatus('Connection lost. Reconnecting...');
-                        }
-                    });
-                },
-                setGameListener(cb) { onGameMsgCb = cb; },
-                sendGameMsg(payload) {
-                    if (conn && conn.open) {
-                        conn.send({ ...payload, sender: player.peerId });
+                    try {
+                        peer = new Peer();
+                        peer.on('open', () => {
+                            const c = peer.connect('crownclash-v6-room-' + roomCode);
+                            setupConnection(c, 'p2', onMatchReadyCb);
+                        });
+                        
+                        peer.on('error', (err) => {
+                            onStatus('Join Error: ' + err.type);
+                            if(err.type === 'peer-unavailable') {
+                                onStatus('Room not found! Check code.');
+                            }
+                        });
+                        
+                        peer.on('disconnected', () => {
+                            if (!matchLaunched && mode !== null) {
+                                peer.reconnect();
+                                onStatus('Connection lost. Reconnecting...');
+                            }
+                        });
+                    } catch (e) {
+                        onStatus('Failed to join PeerJS room.');
                     }
                 },
                 reset() {
@@ -4055,6 +4063,12 @@
         function drawBattle() {
             if (!battleState) return;
 
+            ctx.save();
+            if (battleState.screenShake > 0) {
+                const mag = battleState.screenShake;
+                ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
+            }
+
             // Clear Background
             ctx.fillStyle = battleState.arenaTheme.turfB;
             ctx.fillRect(0, 0, ARENA_W, ARENA_H);
@@ -4371,13 +4385,7 @@
                 }
             }
 
-            // Screen Shake Transform
-            if (battleState.screenShake > 0) {
-                const mag = battleState.screenShake;
-                ctx.setTransform(1, 0, 0, 1, (Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
-            } else {
-                ctx.setTransform(1, 0, 0, 1, 0, 0);
-            }
+            ctx.restore();
         }
 
         function finishBattle(winnerRole, reason) {
@@ -4400,7 +4408,7 @@
                 incrementQuest('q_win', 1);
             } else if (!isDraw) {
                 trophiesEarned = -Math.floor(10 + Math.random() * 10);
-                goldEarned = 1;
+                goldEarned = 15 + Math.floor((battleState.arenaTheme.bonusGold || 0) / 2);
             }
 
             player.trophies = Math.max(0, player.trophies + trophiesEarned);
