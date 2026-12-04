@@ -1705,33 +1705,8 @@
                 archers: { level: 1, copies: 1 },
                 giant: { level: 1, copies: 1 },
                 fireball: { level: 1, copies: 1 },
-                skarmy: { level: 1, copies: 0 },
-                arrows: { level: 1, copies: 0 },
-                valkyrie: { level: 1, copies: 0 },
-                musketeer: { level: 1, copies: 0 },
-                minipekka: { level: 1, copies: 0 },
-                hogrider: { level: 1, copies: 0 },
-                dragon: { level: 1, copies: 0 },
-                wizard: { level: 1, copies: 0 },
-                goblins: { level: 1, copies: 0 },
-                bomber: { level: 1, copies: 0 },
-                pekka: { level: 1, copies: 0 },
-                lightning: { level: 1, copies: 0 },
-                zap: { level: 1, copies: 0 },
-                minions: { level: 1, copies: 0 },
-                balloon: { level: 1, copies: 0 },
-                golem: { level: 1, copies: 0 },
-                sparky: { level: 1, copies: 0 },
-                megaknight: { level: 1, copies: 0 },
-                bats: { level: 1, copies: 0 },
-                princess: { level: 1, copies: 0 },
-                guards: { level: 1, copies: 0 },
-                icewizard: { level: 1, copies: 0 },
-                executioner: { level: 1, copies: 0 },
-                darkprince: { level: 1, copies: 0 },
-                lumberjack: { level: 1, copies: 0 },
-                bowler: { level: 1, copies: 0 },
-                infernodragon: { level: 1, copies: 0 }
+                skarmy: { level: 1, copies: 1 },
+                arrows: { level: 1, copies: 1 }
             },
             activeDeck: ['knight', 'archers', 'giant', 'fireball', 'skarmy', 'arrows'],
             chestSlots: [
@@ -5269,6 +5244,15 @@
                 };
             }
             
+            // SANITIZER: Clean up corrupt "0-copy" phantom cards from previous bugged saves
+            const starterCards = ['knight', 'archers', 'giant', 'fireball', 'skarmy', 'arrows'];
+            Object.keys(player.collection).forEach(cardId => {
+                const card = player.collection[cardId];
+                if (!starterCards.includes(cardId) && card.level === 1 && card.copies === 0) {
+                    delete player.collection[cardId];
+                }
+            });
+
             // Ensure default active emotes exist
             if (!player.activeEmotes || player.activeEmotes.length < 4) {
                 player.activeEmotes = ['emote_cheer', 'emote_gg', 'emote_rage', 'emote_cry'];
