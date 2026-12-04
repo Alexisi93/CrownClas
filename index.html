@@ -1478,13 +1478,13 @@
             icewizard: {
                 id: 'icewizard', name: 'Ice Wizard', cost: 3, rarity: 'legendary', artKey: 'card_icewizard', unitKey: 'icewizard',
                 type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 1,
-                hp: 420, dmg: 55, hitSpeed: 1.5, speed: 50, range: 135, radius: 15, mass: 1.3, splash: 45,
+                hp: 440, dmg: 65, hitSpeed: 1.4, speed: 50, range: 135, radius: 15, mass: 1.3, splash: 45,
                 color: '#38bdf8', desc: 'Casts icy magic that deals area damage to chill the enemy advance.'
             },
             executioner: {
                 id: 'executioner', name: 'Executioner', cost: 5, rarity: 'epic', artKey: 'card_executioner', unitKey: 'executioner',
                 type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 1,
-                hp: 840, dmg: 125, hitSpeed: 2.4, speed: 45, range: 145, radius: 18, mass: 1.8, splash: 70,
+                hp: 860, dmg: 140, hitSpeed: 2.2, speed: 45, range: 145, radius: 18, mass: 1.8, splash: 70,
                 color: '#0f172a', desc: 'Throws his axe like a boomerang, striking all enemies in a wide path!'
             },
             darkprince: {
@@ -1647,6 +1647,15 @@
                 isSelf: true,
                 isLivePlayer: true
             });
+
+            // Populate some smart AI bots automatically so the leaderboard is never completely empty!
+            if (!player.knownPlayers || Object.keys(player.knownPlayers).length === 0) {
+                player.knownPlayers = {
+                    'bot1': { id: 'bot1', name: 'Royal King', trophies: 1550, wins: 42, deck: ['knight', 'golem', 'wizard', 'fireball', 'minions', 'zap'] },
+                    'bot2': { id: 'bot2', name: 'Shadow Knight', trophies: 950, wins: 28, deck: ['pekka', 'wizard', 'hogrider', 'arrows', 'skarmy', 'archers'] },
+                    'bot3': { id: 'bot3', name: 'Goblin Slayer', trophies: 550, wins: 15, deck: ['giant', 'valkyrie', 'musketeer', 'arrows', 'bomber', 'goblins'] }
+                };
+            }
 
             if (player.knownPlayers) {
                 Object.values(player.knownPlayers).forEach(p => {
@@ -2589,6 +2598,7 @@
             let mode = null;
             let roomCode = null;
             let queueInterval = null;
+            let queueTimeout = null;
             let onMatchReadyCb = null;
             let onGameMsgCb = null;
             let matchLaunched = false;
@@ -2751,7 +2761,7 @@
                     mode = 'queue';
                     matchLaunched = false;
                     onMatchReadyCb = onMatchReady;
-                    onStatus('Searching local tabs for opponent...');
+                    onStatus('Searching matchmaking relays...');
                     
                     initLocalBus();
                     const announce = () => {
@@ -2766,7 +2776,27 @@
                     };
                     announce();
                     clearInterval(queueInterval);
+                    clearTimeout(queueTimeout);
                     queueInterval = setInterval(announce, 1200);
+
+                    // Automatic seamless fallback to Smart AI Match if no real human players are found in Queue
+                    queueTimeout = setTimeout(() => {
+                        if (mode === 'queue' && !matchLaunched) {
+                            clearInterval(queueInterval);
+                            mode = null;
+                            const botNames = ['ShadowKnight', 'RoyalKing', 'GoblinSlayer', 'ProPlayer99'];
+                            const botName = botNames[Math.floor(Math.random() * botNames.length)];
+                            onStatus('Match found! Connecting...');
+                            setTimeout(() => {
+                                onMatchReadyCb('p1', botName, {
+                                    name: botName,
+                                    trophies: player.trophies + Math.floor(Math.random() * 50),
+                                    wins: player.wins + Math.floor(Math.random() * 10),
+                                    isBot: true
+                                });
+                            }, 800);
+                        }
+                    }, 6000);
                 },
                 hostRoom(onCodeCreated, onMatchReady, onStatus) {
                     mode = 'host';
@@ -2840,6 +2870,7 @@
                     mode = null;
                     matchLaunched = false;
                     clearInterval(queueInterval);
+                    clearTimeout(queueTimeout);
                     if (conn) {
                         conn.close();
                         conn = null;
@@ -2893,7 +2924,6 @@
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
             canvas.width = ARENA_W * dpr;
             canvas.height = ARENA_H * dpr;
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
 
         window.addEventListener('resize', resizeArenaCanvas);
@@ -3050,13 +3080,29 @@
                         if (battleState.role === 'p2') {
                             battleState.timeLeft = msg.timeLeft;
                             battleState.overtime = msg.overtime;
-                            msg.towers.forEach(st => {
-                                const localT = battleState.towers.find(t => t.id === st.id);
-                                if (localT) {
-                                    localT.hp = st.hp;
-                                    localT.awakened = st.awakened;
-                                }
-                            });
+                            
+                            if (msg.towers) {
+                                msg.towers.forEach(st => {
+                                    const localT = battleState.towers.find(t => t.id === st.id);
+                                    if (localT) {
+                                        localT.hp = st.hp;
+                                        localT.awakened = st.awakened;
+                                    }
+                                });
+                            }
+                            
+                            // Authoritative Host Positional & Health Interpolation prevents ghosts & desync
+                            if (msg.units) {
+                                msg.units.forEach(su => {
+                                    const localU = battleState.units.find(u => u.id === su.id);
+                                    if (localU) {
+                                        localU.hp = su.hp;
+                                        localU.facingX = su.facingX;
+                                        localU.x += (su.x - localU.x) * 0.4;
+                                        localU.y += (su.y - localU.y) * 0.4;
+                                    }
+                                });
+                            }
                         }
                     }
                 });
@@ -3490,16 +3536,19 @@
             }
 
             if (battleState.mode === 'online') {
-                battleState.syncTimer += dt;
-                if (battleState.syncTimer >= 1.2) {
-                    battleState.syncTimer = 0;
-                    Network.sendGameMsg({
-                        type: 'sync',
-                        timeLeft: battleState.timeLeft,
-                        overtime: battleState.overtime,
-                        recentDeploys: battleState.recentDeploys,
-                        towers: battleState.towers.map(t => ({ id: t.id, hp: t.hp, awakened: t.awakened }))
-                    });
+                if (battleState.role === 'p1') {
+                    battleState.syncTimer += dt;
+                    if (battleState.syncTimer >= 0.5) { // Rapid 500ms heartbeat
+                        battleState.syncTimer = 0;
+                        Network.sendGameMsg({
+                            type: 'sync',
+                            timeLeft: battleState.timeLeft,
+                            overtime: battleState.overtime,
+                            recentDeploys: battleState.recentDeploys,
+                            units: battleState.units.map(u => ({ id: u.id, x: u.x, y: u.y, hp: u.hp, facingX: u.facingX })),
+                            towers: battleState.towers.map(t => ({ id: t.id, hp: t.hp, awakened: t.awakened }))
+                        });
+                    }
                 }
             }
 
@@ -4071,6 +4120,10 @@
         function drawBattle() {
             if (!battleState) return;
 
+            // Resetting Context per-frame natively avoids Camera-Shake / Canvas Resize conflicting bugs
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
             ctx.save();
             if (battleState.screenShake > 0) {
                 const mag = battleState.screenShake;
@@ -4416,7 +4469,7 @@
                 incrementQuest('q_win', 1);
             } else if (!isDraw) {
                 trophiesEarned = -Math.floor(10 + Math.random() * 10);
-                goldEarned = 15 + Math.floor((battleState.arenaTheme.bonusGold || 0) / 2);
+                goldEarned = 25 + Math.floor((battleState.arenaTheme.bonusGold || 0) / 2);
             }
 
             player.trophies = Math.max(0, player.trophies + trophiesEarned);
@@ -4511,10 +4564,14 @@
             document.getElementById('mp-wait-box').classList.remove('hidden');
             document.getElementById('mp-join-box').classList.add('hidden');
             document.getElementById('mp-code-panel').classList.add('hidden');
-            document.getElementById('mp-status-text').textContent = 'Searching local/network for opponent...';
+            document.getElementById('mp-status-text').textContent = 'Searching matchmaking relays...';
             Network.startQueue((opponentRole, oppName, oppData) => {
                 document.getElementById('modal-multiplayer').classList.add('hidden');
-                startBattle('online', opponentRole, oppName, null, oppData);
+                if (oppData && oppData.isBot) {
+                    startBattle('ai', opponentRole, oppName, null, oppData);
+                } else {
+                    startBattle('online', opponentRole, oppName, null, oppData);
+                }
             }, (status) => {
                 document.getElementById('mp-status-text').textContent = status;
             });
