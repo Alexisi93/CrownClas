@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Crown Clash - Multiplayer Strategy</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- PeerJS for True P2P Serverless Multiplayer -->
-    <script src="https://unpkg.com/peerjs@1.5.1/dist/peerjs.min.js"></script>
+    <!-- MQTT for Ultra-Reliable, Serverless P2P Messaging (Replaces PeerJS) -->
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
@@ -1139,13 +1139,19 @@
                         <line x1="60" y1="20" x2="60" y2="45" stroke="#451a03" stroke-width="4"/>
                         <circle cx="60" cy="16" r="8" fill="#475569" stroke="#0f172a" stroke-width="2"/>
                     </svg>`;
+                case 'lumberjack':
+                    return `<svg ${SVG_NS} viewBox="0 0 80 80" class="w-full h-full"><rect x="25" y="30" width="30" height="35" rx="6" fill="#8b5cf6" stroke="#0f172a" stroke-width="3"/><circle cx="40" cy="22" r="14" fill="#fed7aa" stroke="#0f172a" stroke-width="3"/><rect x="28" y="45" width="24" height="6" fill="#5b21b6"/><path d="M55 25l10 30" stroke="#78350f" stroke-width="6" stroke-linecap="round"/><path d="M60 25h12v-8h-12z" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/></svg>`;
+                case 'bowler':
+                    return `<svg ${SVG_NS} viewBox="0 0 80 80" class="w-full h-full"><circle cx="40" cy="45" r="22" fill="${teamColor}" stroke="#0f172a" stroke-width="3"/><circle cx="40" cy="25" r="15" fill="#38bdf8" stroke="#0f172a" stroke-width="3"/><circle cx="55" cy="45" r="18" fill="#475569" stroke="#0f172a" stroke-width="3"/><circle cx="55" cy="45" r="8" fill="#334155"/></svg>`;
+                case 'infernodragon':
+                    return `<svg ${SVG_NS} viewBox="0 0 80 80" class="w-full h-full"><ellipse cx="40" cy="40" rx="18" ry="22" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/><circle cx="40" cy="22" r="12" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/><path d="M22 36L4 22l8 22zM58 36l18-14-8 22z" fill="#1e293b" stroke="#0f172a" stroke-width="3"/><rect x="34" y="28" width="12" height="18" rx="6" fill="#facc15" stroke="#a16207" stroke-width="2"/></svg>`;
                 default:
                     return '';
             }
         }
 
         // Populate card preview SVG keys for UI deck & shop cards
-        const UNIT_IDS = ['knight', 'archers', 'giant', 'skarmy', 'valkyrie', 'musketeer', 'dragon', 'minipekka', 'hogrider', 'wizard', 'goblins', 'bomber', 'pekka', 'minions', 'balloon', 'golem', 'sparky', 'megaknight', 'bats', 'princess', 'guards', 'icewizard', 'executioner', 'darkprince'];
+        const UNIT_IDS = ['knight', 'archers', 'giant', 'skarmy', 'valkyrie', 'musketeer', 'dragon', 'minipekka', 'hogrider', 'wizard', 'goblins', 'bomber', 'pekka', 'minions', 'balloon', 'golem', 'sparky', 'megaknight', 'bats', 'princess', 'guards', 'icewizard', 'executioner', 'darkprince', 'lumberjack', 'bowler', 'infernodragon'];
         UNIT_IDS.forEach(uid => {
             SVG_ART[`card_${uid}`] = buildCharacterModelSvg(uid, '#2563eb', '#1e3a8a');
             SVG_ART[`unit_${uid}_blue`] = buildCharacterModelSvg(uid, '#2563eb', '#1e3a8a');
@@ -1492,6 +1498,24 @@
                 type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 1,
                 hp: 780, dmg: 145, hitSpeed: 1.3, speed: 65, range: 24, radius: 18, mass: 2.2, splash: 35,
                 color: '#1e293b', desc: 'Armored fighter who deals splash damage with his trusty mace.'
+            },
+            lumberjack: {
+                id: 'lumberjack', name: 'Lumberjack', cost: 4, rarity: 'legendary', artKey: 'card_lumberjack', unitKey: 'lumberjack',
+                type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 1,
+                hp: 1060, dmg: 200, hitSpeed: 0.8, speed: 85, range: 18, radius: 16, mass: 1.8, splash: 0,
+                color: '#8b5cf6', desc: 'Chops down enemies with blistering speed!'
+            },
+            bowler: {
+                id: 'bowler', name: 'Bowler', cost: 5, rarity: 'epic', artKey: 'card_bowler', unitKey: 'bowler',
+                type: 'troop', flying: false, riverJumper: false, targetBuildings: false, count: 1,
+                hp: 1600, dmg: 240, hitSpeed: 2.5, speed: 40, range: 120, radius: 22, mass: 3.5, splash: 65,
+                color: '#3b82f6', desc: 'Tosses massive boulders that roll and splash everything in their path.'
+            },
+            infernodragon: {
+                id: 'infernodragon', name: 'Inferno Dragon', cost: 4, rarity: 'legendary', artKey: 'card_infernodragon', unitKey: 'infernodragon',
+                type: 'troop', flying: true, riverJumper: false, targetBuildings: false, count: 1,
+                hp: 1070, dmg: 350, hitSpeed: 1.0, speed: 50, range: 100, radius: 20, mass: 2.5, splash: 0,
+                color: '#ef4444', desc: 'Shoots a concentrated beam of fire that melts heavily armored tanks.'
             }
         };
 
@@ -2584,301 +2608,141 @@
         }
 
         /* ============================================================================
-           10. PEERJS P2P NETWORKING ENGINE
+           10. MQTT WEBSOCKET NETWORKING ENGINE (REPLACES PEERJS FOR RELIABILITY)
            ============================================================================ */
         const Network = (() => {
-            const LOCAL_BUS_KEY = 'crownclash_v6_bus_packet';
-            const LOCAL_CHANNEL_NAME = 'crownclash_v6_channel';
-
-            let peer = null;
-            let conn = null;
-            let bc = null;
-            const seenNonces = new Set();
-
+            let client = null;
             let mode = null;
-            let roomCode = null;
-            let queueInterval = null;
-            let queueTimeout = null;
             let onMatchReadyCb = null;
             let onGameMsgCb = null;
-            let matchLaunched = false;
+            let queueInterval = null;
+            const seenNonces = new Set();
+            const MM_TOPIC = 'crwnclsh/v7/mm';
+            let myRoomTopic = '';
 
             function getTransportLabel() {
-                return 'PeerJS P2P & Local Bus Active';
+                return client && client.connected ? 'MQTT Live Socket Active' : 'Connecting to MQTT...';
             }
 
-            function initLocalBus() {
-                if (!bc && typeof BroadcastChannel !== 'undefined') {
+            function connectMQTT(onConn) {
+                if (client && client.connected) {
+                    onConn(); return;
+                }
+                client = mqtt.connect('wss://broker.emqx.io:8083/mqtt');
+                client.on('connect', () => {
+                    client.subscribe(MM_TOPIC);
+                    onConn();
+                });
+                client.on('message', (topic, message) => {
                     try {
-                        bc = new BroadcastChannel(LOCAL_CHANNEL_NAME);
-                        bc.onmessage = (ev) => {
-                            if (ev && ev.data) handleIncomingEnvelope(ev.data);
-                        };
-                    } catch (e) {}
-                }
-            }
+                        const msg = JSON.parse(message.toString());
+                        if (msg.nonce && seenNonces.has(msg.nonce)) return;
+                        if (msg.nonce) seenNonces.add(msg.nonce);
+                        if (msg.sender === player.peerId) return;
 
-            window.addEventListener('storage', (ev) => {
-                if (ev.key === LOCAL_BUS_KEY && ev.newValue) {
-                    try {
-                        const packet = JSON.parse(ev.newValue);
-                        handleIncomingEnvelope(packet);
-                    } catch (e) {}
-                }
-            });
-
-            function publishLocal(topic, payloadObj) {
-                const nonce = `${player.peerId}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-                seenNonces.add(nonce);
-                if (seenNonces.size > 250) {
-                    const first = seenNonces.values().next().value;
-                    seenNonces.delete(first);
-                }
-
-                const envelope = { topic, nonce, payload: payloadObj };
-
-                initLocalBus();
-                if (bc) {
-                    try { bc.postMessage(envelope); } catch (e) {}
-                }
-                try {
-                    localStorage.setItem(LOCAL_BUS_KEY, JSON.stringify(envelope));
-                } catch (e) {}
-            }
-
-            function setupConnection(c, assignedRole, onMatchReady) {
-                conn = c;
-                conn.on('open', () => {
-                    matchLaunched = true;
-                    mode = 'in_match';
-                    onMatchReadyCb = onMatchReady;
-                    
-                    // Initial handshake (Now includes trophies & wins for VS overlay)
-                    conn.send({
-                        type: 'room_ready',
-                        sender: player.peerId,
-                        role: assignedRole,
-                        peerName: player.name || 'Commander',
-                        trophies: player.trophies || 0,
-                        wins: player.wins || 0
-                    });
-                });
-                
-                conn.on('data', (data) => {
-                    if (data.type === 'room_ready' && onMatchReadyCb) {
-                        const oppData = {
-                            name: data.peerName || 'Online Rival',
-                            trophies: data.trophies || 0,
-                            wins: data.wins || 0
-                        };
-                        onMatchReadyCb(assignedRole === 'p1' ? 'p2' : 'p1', oppData.name, oppData);
-                        onMatchReadyCb = null; // Only call once
-                        // Save to local known players
-                        player.knownPlayers = player.knownPlayers || {};
-                        player.knownPlayers[data.sender] = {
-                            id: data.sender,
-                            name: data.peerName,
-                            trophies: data.trophies || 0,
-                            wins: data.wins || 0,
-                            deck: [],
-                            ts: Date.now()
-                        };
-                        persistSave();
-                    } else if (onGameMsgCb) {
-                        onGameMsgCb(data);
-                    }
-                });
-                
-                conn.on('close', () => {
-                    if (onGameMsgCb) onGameMsgCb({ type: 'forfeit' });
-                });
-            }
-
-            function handleIncomingEnvelope(envelope) {
-                if (!envelope || !envelope.topic || !envelope.payload) return;
-                if (envelope.nonce) {
-                    if (seenNonces.has(envelope.nonce)) return;
-                    seenNonces.add(envelope.nonce);
-                }
-
-                const topic = envelope.topic;
-                const msg = envelope.payload;
-
-                if (msg.sender === player.peerId) return;
-
-                // Matchmaking Queue (Local cross-tab)
-                if (topic === 'crownclash/v6/queue' && mode === 'queue') {
-                    if (msg.type === 'seeking' && msg.ts && Date.now() - msg.ts < 9000) {
-                        if (player.peerId < msg.sender) {
-                            const code = Math.random().toString(36).substring(2, 6).toUpperCase();
-                            mode = 'pairing_host';
-                            clearInterval(queueInterval);
-                            publishLocal('crownclash/v6/queue', {
-                                type: 'pair',
-                                sender: player.peerId,
-                                hostId: player.peerId,
-                                hostName: player.name || 'Online Rival',
-                                hostTrophies: player.trophies || 0,
-                                hostWins: player.wins || 0,
-                                guestId: msg.sender,
-                                code
-                            });
-                            // Setup local PeerJS room
-                            const peerId = 'crownclash-v6-room-' + code;
-                            try {
-                                peer = new Peer(peerId);
-                                peer.on('connection', (c) => setupConnection(c, 'p1', onMatchReadyCb));
-                                peer.on('error', (err) => console.warn('Local P2P host error', err));
-                            } catch(e) {}
+                        if (topic === MM_TOPIC && mode === 'queue') {
+                            if (msg.type === 'seeking' && player.peerId < msg.sender) {
+                                // I am host
+                                const code = Math.random().toString(36).substring(2, 8).toUpperCase();
+                                myRoomTopic = 'crwnclsh/v7/room/' + code;
+                                client.subscribe(myRoomTopic);
+                                mode = 'pairing_host';
+                                client.publish(MM_TOPIC, JSON.stringify({
+                                    type: 'pair', nonce: Math.random().toString(), sender: player.peerId,
+                                    guestId: msg.sender, code,
+                                    hostName: player.name, hostTrophies: player.trophies, hostWins: player.wins
+                                }));
+                                if (onMatchReadyCb) onMatchReadyCb('p1', msg.senderName, { name: msg.senderName, trophies: msg.trophies, wins: msg.wins });
+                            } else if (msg.type === 'pair' && msg.guestId === player.peerId) {
+                                // I am guest
+                                myRoomTopic = 'crwnclsh/v7/room/' + msg.code;
+                                client.subscribe(myRoomTopic);
+                                mode = 'pairing_guest';
+                                if (onMatchReadyCb) onMatchReadyCb('p2', msg.hostName, { name: msg.hostName, trophies: msg.hostTrophies, wins: msg.hostWins });
+                            }
+                        } else if (topic === myRoomTopic && mode === 'host') {
+                            if (msg.type === 'guest_join') {
+                                mode = 'in_match';
+                                client.publish(myRoomTopic, JSON.stringify({
+                                    type: 'host_ack', nonce: Math.random().toString(), sender: player.peerId,
+                                    name: player.name, trophies: player.trophies, wins: player.wins
+                                }));
+                                if(onMatchReadyCb) onMatchReadyCb('p1', msg.name, msg);
+                            } else if (mode === 'in_match' && onGameMsgCb) {
+                                onGameMsgCb(msg);
+                            }
+                        } else if (topic === myRoomTopic && mode === 'join') {
+                            if (msg.type === 'host_ack') {
+                                mode = 'in_match';
+                                if(onMatchReadyCb) onMatchReadyCb('p2', msg.name, msg);
+                            } else if (mode === 'in_match' && onGameMsgCb) {
+                                onGameMsgCb(msg);
+                            }
+                        } else if (topic === myRoomTopic && mode !== 'queue' && mode !== 'host' && mode !== 'join' && onGameMsgCb) {
+                            onGameMsgCb(msg);
                         }
-                    } else if (msg.type === 'pair' && msg.guestId === player.peerId) {
-                        mode = 'pairing_guest';
-                        clearInterval(queueInterval);
-                        try {
-                            peer = new Peer();
-                            peer.on('open', () => {
-                                const c = peer.connect('crownclash-v6-room-' + msg.code);
-                                setupConnection(c, 'p2', onMatchReadyCb);
-                            });
-                            peer.on('error', (err) => console.warn('Local P2P join error', err));
-                        } catch(e) {}
-                    }
-                }
+                    } catch(e) {}
+                });
             }
 
             return {
                 getTransportLabel,
-                isCanvasLocalMode() { return false; }, // Always show full UI
+                isCanvasLocalMode() { return false; },
                 sendGameMsg(msg) {
-                    if (conn && conn.open) {
-                        conn.send(msg);
+                    if (client && client.connected && myRoomTopic) {
+                        msg.sender = player.peerId;
+                        msg.nonce = Math.random().toString();
+                        client.publish(myRoomTopic, JSON.stringify(msg));
                     }
                 },
-                setGameListener(cb) {
-                    onGameMsgCb = cb;
-                },
+                setGameListener(cb) { onGameMsgCb = cb; },
                 startQueue(onMatchReady, onStatus) {
                     mode = 'queue';
-                    matchLaunched = false;
                     onMatchReadyCb = onMatchReady;
-                    onStatus('Searching matchmaking relays...');
-                    
-                    initLocalBus();
-                    const announce = () => {
-                        if (mode === 'queue') {
-                            publishLocal('crownclash/v6/queue', {
-                                type: 'seeking',
-                                sender: player.peerId,
-                                senderName: player.name || 'Commander',
-                                ts: Date.now()
-                            });
-                        }
-                    };
-                    announce();
-                    clearInterval(queueInterval);
-                    clearTimeout(queueTimeout);
-                    queueInterval = setInterval(announce, 1200);
-
-                    // Automatic seamless fallback to Smart AI Match if no real human players are found in Queue
-                    queueTimeout = setTimeout(() => {
-                        if (mode === 'queue' && !matchLaunched) {
-                            clearInterval(queueInterval);
-                            mode = null;
-                            const botNames = ['ShadowKnight', 'RoyalKing', 'GoblinSlayer', 'ProPlayer99'];
-                            const botName = botNames[Math.floor(Math.random() * botNames.length)];
-                            onStatus('Match found! Connecting...');
-                            setTimeout(() => {
-                                onMatchReadyCb('p1', botName, {
-                                    name: botName,
-                                    trophies: player.trophies + Math.floor(Math.random() * 50),
-                                    wins: player.wins + Math.floor(Math.random() * 10),
-                                    isBot: true
-                                });
-                            }, 800);
-                        }
-                    }, 6000);
+                    onStatus('Connecting to real-time MQTT relay...');
+                    connectMQTT(() => {
+                        onStatus('Searching for real opponent...');
+                        clearInterval(queueInterval);
+                        queueInterval = setInterval(() => {
+                            if (mode === 'queue') {
+                                client.publish(MM_TOPIC, JSON.stringify({
+                                    type: 'seeking', nonce: Math.random().toString(), sender: player.peerId,
+                                    senderName: player.name, trophies: player.trophies, wins: player.wins
+                                }));
+                            }
+                        }, 2000);
+                    });
                 },
                 hostRoom(onCodeCreated, onMatchReady, onStatus) {
                     mode = 'host';
-                    matchLaunched = false;
                     onMatchReadyCb = onMatchReady;
-                    const code = Math.random().toString(36).substring(2, 6).toUpperCase();
-                    roomCode = code;
-                    
-                    const peerId = 'crownclash-v6-room-' + code;
-                    try {
-                        peer = new Peer(peerId);
-                        
-                        peer.on('open', () => {
-                            onCodeCreated(code);
-                            onStatus('Room live! Waiting for player to enter code...');
-                        });
-                        
-                        peer.on('connection', (c) => {
-                            setupConnection(c, 'p1', onMatchReadyCb);
-                        });
-                        
-                        peer.on('error', (err) => {
-                            onStatus('Connection Error: ' + err.type);
-                            if(err.type === 'peer-unavailable') {
-                                onStatus('Room not found or full.');
-                            }
-                        });
-                        
-                        peer.on('disconnected', () => {
-                            if (!matchLaunched && mode !== null) {
-                                peer.reconnect();
-                                onStatus('Connection lost. Reconnecting...');
-                            }
-                        });
-                    } catch (e) {
-                        onStatus('Failed to start PeerJS host.');
-                    }
+                    onStatus('Connecting to relay...');
+                    connectMQTT(() => {
+                        const code = Math.random().toString(36).substring(2, 6).toUpperCase();
+                        myRoomTopic = 'crwnclsh/v7/room/' + code;
+                        client.subscribe(myRoomTopic);
+                        onCodeCreated(code);
+                        onStatus('Room live! Waiting for player to enter code...');
+                    });
                 },
                 joinRoom(code, onMatchReady, onStatus) {
                     mode = 'join';
-                    matchLaunched = false;
-                    roomCode = code.toUpperCase();
                     onMatchReadyCb = onMatchReady;
-                    onStatus('Joining room ' + roomCode + '...');
-                    
-                    try {
-                        peer = new Peer();
-                        peer.on('open', () => {
-                            const c = peer.connect('crownclash-v6-room-' + roomCode);
-                            setupConnection(c, 'p2', onMatchReadyCb);
-                        });
-                        
-                        peer.on('error', (err) => {
-                            onStatus('Join Error: ' + err.type);
-                            if(err.type === 'peer-unavailable') {
-                                onStatus('Room not found! Check code.');
-                            }
-                        });
-                        
-                        peer.on('disconnected', () => {
-                            if (!matchLaunched && mode !== null) {
-                                peer.reconnect();
-                                onStatus('Connection lost. Reconnecting...');
-                            }
-                        });
-                    } catch (e) {
-                        onStatus('Failed to join PeerJS room.');
-                    }
+                    onStatus('Joining room ' + code + '...');
+                    connectMQTT(() => {
+                        myRoomTopic = 'crwnclsh/v7/room/' + code.toUpperCase();
+                        client.subscribe(myRoomTopic);
+                        client.publish(myRoomTopic, JSON.stringify({
+                            type: 'guest_join', nonce: Math.random().toString(), sender: player.peerId,
+                            name: player.name, trophies: player.trophies, wins: player.wins
+                        }));
+                    });
                 },
                 reset() {
                     mode = null;
-                    matchLaunched = false;
                     clearInterval(queueInterval);
-                    clearTimeout(queueTimeout);
-                    if (conn) {
-                        conn.close();
-                        conn = null;
-                    }
-                    if (peer) {
-                        peer.destroy();
-                        peer = null;
-                    }
+                    if (client && myRoomTopic) client.unsubscribe(myRoomTopic);
+                    myRoomTopic = '';
                     onGameMsgCb = null;
                     onMatchReadyCb = null;
                 }
@@ -3012,6 +2876,8 @@
             const arenaTheme = getCurrentArena(player.trophies);
             const pLvl = getPlayerLevel();
             const towerMult = Math.pow(1.06, pLvl - 1);
+            
+            const validCustomDeck = (customAiDeck && customAiDeck.length >= 6) ? customAiDeck : null;
 
             battleState = {
                 active: true,
@@ -3036,7 +2902,7 @@
 
                 aiElixir: 5.0,
                 aiCooldown: 2.0,
-                aiDeck: customAiDeck || ['knight', 'archers', 'giant', 'fireball', 'skarmy', 'valkyrie', 'hogrider', 'wizard', 'dragon', 'arrows', 'minions', 'balloon', 'golem'],
+                aiDeck: validCustomDeck || ['knight', 'archers', 'giant', 'fireball', 'skarmy', 'valkyrie', 'hogrider', 'wizard', 'dragon', 'arrows', 'minions', 'balloon', 'golem'],
 
                 units: [],
                 projectiles: [],
@@ -3465,11 +3331,13 @@
             if (!battleState) return;
             const king = battleState.towers.find(t => t.id === `${team}_king`);
             if (!king) return;
+            
+            // Render emote off to the side to avoid blocking vision
             battleState.emotes.push({
                 team,
                 emoteKey,
-                x: king.x,
-                y: king.y - 42,
+                x: king.x + (team === 'p1' ? 65 : -65),
+                y: king.y - 10,
                 life: 2.4
             });
             SoundFX.click();
@@ -4404,21 +4272,36 @@
                 ctx.restore();
             });
 
-            // Floating Texts
-            ctx.font = 'bold 16px "Fredoka", sans-serif';
-            ctx.textAlign = 'center';
-            battleState.floatingTexts.forEach(ft => {
-                const pos = toLocalPos(ft.x, ft.y);
-                ctx.globalAlpha = Math.max(0, ft.alpha);
-                ctx.strokeStyle = '#000';
-                ctx.lineWidth = 3;
-                ctx.strokeText(ft.text, pos.x, pos.y);
-                ctx.fillStyle = ft.color;
-                ctx.fillText(ft.text, pos.x, pos.y);
-            });
-            ctx.globalAlpha = 1.0;
+            // Deployment Valid Zone Grid & Hover Preview
+            if (dragSession && dragSession.isDragging) {
+                ctx.save();
+                const b = getValidDeployBounds();
+                const mySideY = toLocalPos(0, b.minYDefault).y;
+                
+                // Draw Valid Drop Zone Green Overlay
+                ctx.fillStyle = 'rgba(74, 222, 128, 0.18)'; // Greenish grid overlay
+                if (battleState.role === 'p1') {
+                    ctx.fillRect(0, mySideY, ARENA_W, ARENA_H - mySideY);
+                    if (b.localLeftDead) ctx.fillRect(0, b.pocketY, 250, mySideY - b.pocketY);
+                    if (b.localRightDead) ctx.fillRect(250, b.pocketY, 250, mySideY - b.pocketY);
+                } else {
+                    ctx.fillRect(0, 0, ARENA_W, mySideY);
+                    if (b.localLeftDead) ctx.fillRect(250, mySideY, 250, ARENA_H - mySideY - b.pocketY);
+                    if (b.localRightDead) ctx.fillRect(0, mySideY, 250, ARENA_H - mySideY - b.pocketY);
+                }
 
-            // Deployment Hover Preview
+                // Draw valid drop border line
+                ctx.beginPath();
+                ctx.moveTo(0, mySideY);
+                ctx.lineTo(ARENA_W, mySideY);
+                ctx.strokeStyle = '#4ade80';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([10, 10]);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // Deployment Unit SVG Silhouette Preview
             if (battleState.hoverPos && battleState.selectedHandIdx !== null) {
                 const cardId = battleState.hand[battleState.selectedHandIdx];
                 if (cardId) {
@@ -4437,6 +4320,17 @@
                     ctx.strokeStyle = isValid ? '#facc15' : '#ef4444';
                     ctx.lineWidth = 2;
                     ctx.stroke();
+
+                    // Render translucent unit SVG at cursor for precise placement
+                    if (card.type === 'troop' && isValid) {
+                        const sz = card.radius * 2.5;
+                        const spriteKey = `unit_${card.unitKey}_${battleState.role === 'p1' ? 'blue' : 'red'}`;
+                        if (CANVAS_SPRITES[spriteKey]) {
+                            ctx.globalAlpha = 0.5;
+                            ctx.drawImage(CANVAS_SPRITES[spriteKey], hPos.x - sz / 2, hPos.y - sz / 2 - 10, sz, sz);
+                            ctx.globalAlpha = 1.0;
+                        }
+                    }
 
                     if (!isValid) {
                         ctx.fillStyle = '#ef4444';
@@ -4465,14 +4359,14 @@
                 trophiesEarned = 25 + Math.floor(Math.random() * 6);
                 goldEarned = 5 + Math.floor(battleState.arenaTheme.bonusGold / 3);
                 if (Math.random() < 0.25) gemsEarned = 1;
-                player.wins++;
+                player.wins = (Number(player.wins) || 0) + 1;
                 incrementQuest('q_win', 1);
             } else if (!isDraw) {
                 trophiesEarned = -Math.floor(10 + Math.random() * 10);
                 goldEarned = 25 + Math.floor((battleState.arenaTheme.bonusGold || 0) / 2);
             }
 
-            player.trophies = Math.max(0, player.trophies + trophiesEarned);
+            player.trophies = Math.max(0, Number(player.trophies || 0) + trophiesEarned);
             player.gold += goldEarned;
             player.gems += gemsEarned;
 
